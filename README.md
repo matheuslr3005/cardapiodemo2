@@ -60,6 +60,8 @@ O prato em 3D, a realidade aumentada, a sacola, o pedido, o Pix e o botão "volt
 
 **Tema:** a Carta lê as mesmas variáveis (`--cream`, `--paper`, `--line`, `--primary`, `--primary-deep`, `--ink`, `--muted`, fontes) mais `--on-primary` (cor do texto sobre o dourado) e `--table-rough` (brilho da mesa do 3D). Veja `restaurantes/maison-aurea/tema.css` (claro, marfim, coral e água-marinha) como modelo.
 
+**Acompanhamento do pedido:** cada restaurante pode ter `restaurantes/<slug>/pedido.css` (troca cores e fontes da tela `/pedido/`, que o cardápio abre com `&r=<slug>`) e `restaurant.acompanhamento` no `menu.json` (palavras de cada etapa: `{ "preparando": { "rotulo": "Em preparo", "titulo": "No ponto, *agora.*", "apoio": "…" } }`). Sem isso vale o visual e o texto padrão da Primavista.
+
 ### Pratos 3D de demonstração (`ferramentas/prato-lab/`)
 
 A Maison Aurea não tem fotos reais: os 9 pratos são modelos 3D **gerados por código** (`ferramentas/prato-lab/lab.js`), só para demonstração. Para regenerar GLB, capas e quadros dos vídeos:

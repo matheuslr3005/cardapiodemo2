@@ -90,7 +90,7 @@ export const serializar = (db, rest, row, { painel = false } = {}) => {
     atualizadoEm: row.atualizado_em,
     pagoEm: row.pago_em,
     eventos: eventos.map((e) => ({ status: e.status, em: e.em, ...(painel && e.nota ? { nota: e.nota } : {}) })),
-    restaurante: { nome: rest.nome, slug: rest.slug, whatsapp: cfg.whatsapp ?? null },
+    restaurante: { nome: rest.nome, slug: rest.slug, whatsapp: cfg.whatsapp ?? null, acompanhamento: cfg.marca?.acompanhamento ?? null },
     tempoEstimadoMin: cfg.tempoPreparoMin ?? 25
   };
   if (row.pagamento_status === 'pendente' && cfg.pix?.chave) {

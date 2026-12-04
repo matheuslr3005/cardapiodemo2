@@ -181,7 +181,7 @@ const sendOrderApi = async () => {
       return;
     }
     cart.clear();
-    location.href = `/pedido/?t=${encodeURIComponent(dados.token)}`;
+    location.href = `/pedido/?t=${encodeURIComponent(dados.token)}&r=${slug}`;
   } catch {
     showCartError('Sem conexão com a loja. Confira a internet e tente de novo.');
   } finally {

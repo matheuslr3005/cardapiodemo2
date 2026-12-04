@@ -101,6 +101,7 @@ test('Maison Aurea (layout "carta"): o cardápio traz layout e campos próprios,
   const r = await t.chamar('/api/r/maison-aurea/pedidos', { metodo: 'POST', corpo: pedidoMesa({ itens: [{ id: 'file-mignon-trufado', qtd: 2, preco: 1 }, { id: 'negroni-da-casa', qtd: 1 }] }) });
   assert.equal(r.status, 201);
   assert.equal(r.dados.pedido.total, 350, '2 × 148 + 54');
+  assert.equal(r.dados.pedido.restaurante.acompanhamento.preparando.rotulo, 'Em preparo', 'a tela de acompanhamento usa as palavras do restaurante');
   // um prato de outro restaurante não entra no pedido
   const errado = await t.chamar('/api/r/maison-aurea/pedidos', { metodo: 'POST', corpo: pedidoMesa({ itens: [{ id: 'x-bacon', qtd: 1 }] }) });
   assert.equal(errado.status, 400);

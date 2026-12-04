@@ -11,7 +11,25 @@
     "heroTitle": "Cozinha de *autor*, vista de perto.",
     "tagline": "Toque em um prato para girá-lo em 3D ou colocá-lo, em tamanho real, sobre a sua mesa.",
     "rodape": "Valores em reais. Serviço não incluso. Informe à equipe qualquer restrição alimentar.",
-    "assinatura": "primavista"
+    "assinatura": "primavista",
+    "acompanhamento": {
+      "preparando": {
+        "rotulo": "Em preparo",
+        "titulo": "No ponto, *agora.*",
+        "apoio": "A cozinha está finalizando o seu prato."
+      },
+      "novo": {
+        "rotulo": "Recebido"
+      },
+      "pronto": {
+        "rotulo": "Pronto"
+      },
+      "entregue": {
+        "rotulo": "Servido",
+        "titulo": "Bom *apetite.*",
+        "apoio": "Foi um prazer receber você na Maison Aurea."
+      }
+    }
   },
   "categories": [
     {
