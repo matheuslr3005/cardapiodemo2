@@ -1,6 +1,6 @@
 // Prato Lab: monta pratos de restaurante em 3D (procedural, estilizado), exporta o GLB para a realidade aumentada
 // e renderiza a capa e o vídeo giratório no estilo "restaurante premium": porcelana com filete dourado,
-// fundo quente com vinheta, pedestal de latão escuro, luz lateral suave.
+// fundo claro (água-marinha), pedestal marfim com aro dourado, luz lateral suave.
 // Mesmo fluxo do burger-lab: servir o projeto + `node ferramentas/receptor.js` e, no console, `await lab.gerar('id')`.
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
@@ -716,35 +716,35 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('stage').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-{ // fundo: brasa quente no centro, vinheta escura nas bordas
+{ // fundo claro de verão: branco-gelo no centro, água-marinha nas bordas
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 683;
   const c2 = cv.getContext('2d');
   const gr = c2.createRadialGradient(256, 330, 20, 256, 360, 430);
-  gr.addColorStop(0, '#3a2a1c'); gr.addColorStop(0.45, '#1c140d'); gr.addColorStop(1, '#070504');
+  gr.addColorStop(0, '#f7fcfa'); gr.addColorStop(0.5, '#cdeae4'); gr.addColorStop(1, '#8fcdc4');
   c2.fillStyle = gr; c2.fillRect(0, 0, 512, 683);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   scene.background = tex;
 }
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.3;
+scene.environmentIntensity = 0.7;
 
-const key = new THREE.DirectionalLight(0xffdcb0, 2.6);
+const key = new THREE.DirectionalLight(0xfff0d8, 2.4);
 key.position.set(-0.45, 0.5, 0.3);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -0.25, right: 0.25, top: 0.25, bottom: -0.25, near: 0.1, far: 1.4 });
 key.shadow.bias = -0.0004; key.shadow.normalBias = 0.002;
 scene.add(key);
-const rim = new THREE.DirectionalLight(0xb9c6ff, 1.0); rim.position.set(0.5, 0.25, -0.5); scene.add(rim);
-const fill = new THREE.DirectionalLight(0xffc48a, 0.38); fill.position.set(0.45, 0.2, 0.55); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xcfe4ff, 0.8); rim.position.set(0.5, 0.25, -0.5); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffe6c8, 0.6); fill.position.set(0.45, 0.2, 0.55); scene.add(fill);
 
-// pedestal: disco de latão escuro com aro dourado
+// pedestal: disco claro (marfim) com aro dourado fino
 const pedestal = new THREE.Group();
 {
-  const disco = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.004, 120), new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.42, metalness: 0.55 }));
+  const disco = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.004, 120), new THREE.MeshStandardMaterial({ color: 0xfbf7ee, roughness: 0.5, metalness: 0 }));
   disco.position.y = -0.0034; disco.receiveShadow = true; // 1,4 mm abaixo de y=0: evita z-fighting com o fundo do copo
-  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.0016, 10, 160), new THREE.MeshStandardMaterial({ color: OURO, roughness: 0.3, metalness: 1 }));
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.0012, 10, 160), new THREE.MeshStandardMaterial({ color: OURO, roughness: 0.3, metalness: 1 }));
   aro.rotation.x = Math.PI / 2; aro.position.y = -0.0018;
   pedestal.add(disco, aro);
 }

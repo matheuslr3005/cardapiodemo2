@@ -168,35 +168,21 @@ const renderHero = () => {
 
 const abrir = (item) => openDish(item);
 
-const makeVideo = (item) => {
-  const video = document.createElement('video');
-  video.className = 'carta-feat-img';
-  video.muted = true;
-  video.loop = true;
-  video.playsInline = true;
-  video.setAttribute('playsinline', '');
-  video.disablePictureInPicture = true;
-  video.preload = 'metadata';
-  video.src = asset(item.video);
-  if (item.photo) video.poster = asset(item.photo);
-  video.style.objectPosition = item.photoPosition ?? '50% 50%';
-  // o vídeo só toca enquanto está na tela
-  if (!reduceMotion.matches) {
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: 0.4 }).observe(video);
-  }
-  return video;
-};
-
 const renderFeature = (item) => {
   const card = makeEl('article', 'carta-feat');
-  const arco = makeEl('div', 'carta-feat-arco');
-  arco.append(item.video ? makeVideo(item) : makeImg(asset(item.photo), 'carta-feat-img', item.photoPosition));
-  arco.addEventListener('click', () => abrir(item));
+  const midia = makeEl('div', 'carta-feat-midia');
+  midia.append(makeImg(asset(item.photo), 'carta-feat-img', item.photoPosition));
+  midia.append(makeEl('span', 'carta-feat-selo', item.destaque === true ? 'Assinatura da casa' : item.destaque));
+  const gire = makeEl('button', 'carta-feat-3d');
+  gire.type = 'button';
+  gire.innerHTML = CUBE_ICON;
+  gire.append('Gire em 3D');
+  midia.append(gire);
+  midia.addEventListener('click', () => abrir(item));
 
-  const selo = makeEl('span', 'carta-feat-selo', item.destaque === true ? 'Assinatura da casa' : item.destaque);
-  const nome = makeEl('h2', 'carta-feat-nome', item.name);
+  const cab = makeEl('div', 'carta-feat-cab');
+  cab.append(makeEl('h2', 'carta-feat-nome', item.name), makeEl('span', 'carta-preco', brl.format(item.price)));
   const desc = makeEl('p', 'carta-feat-desc', item.description);
-  const preco = makeEl('span', 'carta-preco', brl.format(item.price));
 
   const acoes = makeEl('div', 'carta-feat-acoes');
   const ver = makeEl('button', 'carta-btn primario');
@@ -215,8 +201,8 @@ const renderFeature = (item) => {
   }
 
   const texto = makeEl('div', 'carta-feat-texto');
-  texto.append(selo, nome, desc, preco, acoes);
-  card.append(arco, texto);
+  texto.append(cab, desc, acoes);
+  card.append(midia, texto);
   return card;
 };
 

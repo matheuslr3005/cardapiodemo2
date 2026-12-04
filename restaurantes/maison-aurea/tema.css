@@ -1,90 +1,94 @@
-/* Maison Aurea: tema escuro e dourado. Preto quente, marfim e ouro velho; letras com serifa de alto contraste.
+/* Maison Aurea: tema claro de verão. Marfim quente, azul-petróleo no texto, coral nos botões e água-marinha nas fotos.
    Tudo é variável: as peças compartilhadas (folha do prato, sacola) herdam daqui. */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap");
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --cream: #0e0c0a;          /* fundo da carta */
-  --paper: #161310;          /* folha do prato, painéis */
-  --sand: #211c16;
-  --line: rgba(200, 164, 92, 0.22);
-  --primary: #c8a45c;        /* ouro velho */
-  --primary-deep: #e2c581;   /* ouro claro (texto sobre fundo escuro) */
-  --secondary: #e2c581;
-  --accent: #e2c581;
-  --ink: #f3ead8;            /* marfim */
-  --muted: #a89c88;
-  --on-primary: #1b1409;     /* texto sobre ouro */
+  --cream: #fffaf1;          /* fundo da carta: marfim quente */
+  --paper: #ffffff;
+  --sand: #f6ecd9;
+  --line: #eadfc9;
+  --primary: #d94a24;        /* coral: botões e destaques */
+  --primary-deep: #b93a17;   /* coral escuro: preços e textos de destaque */
+  --secondary: #17787e;      /* água-marinha escura: etiquetas e legendas */
+  --accent: #f2a93b;         /* sol */
+  --ink: #14333a;            /* azul-petróleo */
+  --muted: #5b7176;
+  --on-primary: #ffffff;
 
-  --primary-rgb: 200, 164, 92;
-  --shadow-rgb: 0, 0, 0;
-  --shadow-deep-rgb: 0, 0, 0;
-  --stage-1: #2c2419;
-  --stage-2: #15110c;
-  --stage-3: #090705;
+  --primary-rgb: 217, 74, 36;
+  --shadow-rgb: 20, 51, 58;
+  --shadow-deep-rgb: 20, 51, 58;
+  --stage-1: #f7fcfa;
+  --stage-2: #cdeae4;
+  --stage-3: #98d0c8;
 
-  /* cenário 3D (lido pelo viewer.js) */
-  --fog-color: #0b0907;
-  --table-color: #060504;
+  /* cenário 3D (lido pelo viewer.js): mesa clara que se confunde com o fundo água-marinha */
+  --fog-color: #cdeae4;
+  --table-color: #7fc0b6;
   --table-grain: 0;
   --table-rough: 1;
 
   --font-display: "Cormorant Garamond", "Cormorant", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-body: "Jost", "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
-  --radius-lg: 22px;
-  --radius-md: 14px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
 }
 
-body { background: #050403; }
+body { background: #efe4cf; }
 .screen { background: var(--cream); color: var(--ink); }
 
 /* ---------- folha do prato ---------- */
 .sheet { background: var(--cream); }
-.sheet-close { background: rgba(14, 12, 10, 0.72); color: var(--primary-deep); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; }
-.sheet-hint { background: rgba(14, 12, 10, 0.7); color: var(--muted); border: 1px solid var(--line); letter-spacing: 0.04em; }
-.sheet-loading { color: var(--muted); letter-spacing: 0.06em; }
-.sheet-info { background: var(--paper); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; box-shadow: 0 -22px 40px -24px #000; }
+.sheet-close { background: rgba(255, 255, 255, 0.9); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(20, 51, 58, 0.45); }
+.sheet-hint { background: rgba(255, 255, 255, 0.85); color: var(--ink); letter-spacing: 0.03em; }
+.sheet-info { background: var(--paper); border-radius: 30px 30px 0 0; box-shadow: 0 -18px 40px -22px rgba(20, 51, 58, 0.4); }
 .grabber { background: var(--line); }
-.sheet-badge { background: transparent; border: 1px solid var(--line); color: var(--primary-deep); font-weight: 500; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 12px; }
-.sheet-row h2 { font-weight: 500; font-size: 1.95rem; line-height: 1.05; letter-spacing: 0; color: var(--ink); }
-.sheet-row .price, .price { background: none; border: 0; padding: 0; color: var(--primary-deep); font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; letter-spacing: 0.01em; }
-.sheet-info p { color: var(--muted); font-weight: 300; font-size: 0.95rem; line-height: 1.6; }
-.ar-btn { background: transparent; color: var(--primary-deep); border: 1px solid var(--primary); box-shadow: none; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; }
-.ar-btn:disabled { background: transparent; border-color: var(--line); color: var(--muted); }
+.sheet-badge { background: color-mix(in srgb, var(--secondary) 12%, #fff); color: var(--secondary); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 12px; }
+.sheet-row h2 { font-weight: 600; font-size: 2rem; line-height: 1.02; letter-spacing: 0; }
+.price, .sheet-row .price { background: none; padding: 0; color: var(--primary-deep); font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; }
+.sheet-info p { color: var(--muted); font-weight: 400; font-size: 0.95rem; line-height: 1.6; }
+.ar-btn { background: var(--ink); color: #fff; box-shadow: none; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.76rem; }
+.ar-btn:disabled { background: var(--sand); color: var(--muted); }
 .ar-btn.pulse:not(:disabled) { animation: none; }
-.ar-note { color: var(--muted); font-weight: 300; }
+.ar-note { color: var(--muted); }
 
 /* ---------- sacola ---------- */
-.cart-fab { background: rgba(14, 12, 10, 0.7); border-color: var(--line); color: var(--primary-deep); }
-.cart-fab.has-items { border-color: var(--primary); }
-.cart-fab .badge { background: var(--primary); color: var(--on-primary); font-weight: 600; }
-.voa { background: var(--primary); }
-.qty-btn { background: var(--primary); color: var(--on-primary); }
-.qty-btn.minus { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
-.cart { background: rgba(5, 4, 3, 0.72); }
-.cart-panel { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-bottom: 0; }
-.cart-head h2 { font-weight: 500; font-size: 1.7rem; }
-.cart-head .icon-btn { border-color: var(--line); color: var(--primary-deep); background: transparent; }
+.icon-btn, .cart-fab { border: 0; background: #fff; color: var(--ink); box-shadow: 0 6px 16px -8px rgba(20, 51, 58, 0.4); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cart-fab.has-items { background: var(--ink); color: #fff; }
+.cart-fab .badge { background: var(--primary); color: #fff; font-weight: 600; }
+.qty-btn { background: var(--primary); color: #fff; }
+.qty-btn.minus { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(20, 51, 58, 0.2); }
+.cart { background: rgba(20, 51, 58, 0.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.cart-panel { background: var(--paper); color: var(--ink); border-radius: 30px 30px 0 0; box-shadow: 0 -20px 60px -20px rgba(20, 51, 58, 0.4); }
+.cart-head h2 { font-weight: 600; font-size: 1.8rem; }
+.cart-head .icon-btn { background: var(--sand); box-shadow: none; }
 .cart-empty { color: var(--muted); }
-.cart-line { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); border-radius: 14px; }
-.cart-line img { border-radius: 26px 26px 8px 8px; width: 46px; height: 58px; }
-.cart-line-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.cart-line { background: var(--cream); border-radius: 18px; }
+.cart-line img { background: var(--stage-2); border-radius: 14px; }
+.cart-line-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; }
 .cart-line-price { color: var(--primary-deep); }
-.cart-mode { border-color: var(--line); border-radius: 999px; color: var(--muted); font-weight: 500; letter-spacing: 0.06em; }
-.cart-mode[aria-checked="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.field { color: var(--muted); font-weight: 500; letter-spacing: 0.04em; }
-.field input, .field textarea, .field select { border-color: var(--line); background: rgba(255, 255, 255, 0.035); color: var(--ink); border-radius: 12px; }
-.field-hint { color: var(--muted); font-weight: 300; }
-.pay-option { border-color: var(--line); border-radius: 12px; }
-.pay-option strong { color: var(--ink); font-weight: 500; }
-.cart-foot { border-top-color: var(--line); }
+.cart-mode { border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 500; }
+.cart-mode[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.field { color: var(--muted); font-weight: 500; }
+.field-hint { color: var(--muted); font-weight: 400; }
+.field input, .field textarea, .field select { background: var(--paper); border: 1.5px solid var(--line); color: var(--ink); border-radius: 14px; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.16); }
+.pay-option { border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper); }
+.pay-option:has(input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 6%, #fff); }
+.pay-option strong { color: var(--ink); font-weight: 600; }
+.pay-option small { color: var(--muted); }
+.cart-closed { border: 0; border-radius: 14px; background: #fff0cc; color: #8a5a00; }
+.cart-foot { border-top: 1px solid var(--line); }
 .cart-totals { color: var(--muted); }
-.cart-totals .grand { color: var(--primary-deep); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
-.cart-send, .cart-link { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.82rem; box-shadow: none; }
-.cart-send:disabled { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
-.cart-link.ghost { background: transparent; color: var(--primary-deep); border-color: var(--line); }
-.cart-done { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.cart-totals .grand { color: var(--ink); font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.cart-send, .cart-link { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; box-shadow: none; border-radius: 999px; }
+.cart-send:disabled { background: var(--sand); color: var(--muted); }
+.cart-link.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.cart-error { color: #c0392b; }
+.cart-done { background: var(--cream); border-radius: 22px; }
+.cart-done p { color: var(--muted); }
 
 /* ---------- câmera da realidade aumentada ---------- */
-.ar-overlay { background: rgba(8, 6, 4, 0.92); color: var(--ink); }
+.ar-overlay { background: rgba(20, 51, 58, 0.92); color: #fff; }

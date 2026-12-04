@@ -9,7 +9,7 @@ Cardápio virtual para restaurantes. O cliente escaneia o QR code da mesa, abre 
 | Pasta | Restaurante | Endereço local |
 |---|---|---|
 | `restaurantes/lax-burguer/` | Lax Burguer (hamburgueria, layout **Reels**, tema claro) | `http://localhost:5180/?r=lax-burguer` |
-| `restaurantes/maison-aurea/` | Maison Aurea (restaurante premium fictício, layout **Carta**, tema escuro e dourado) | `http://localhost:5180/?r=maison-aurea` |
+| `restaurantes/maison-aurea/` | Maison Aurea (restaurante premium fictício, layout **Carta**, tema claro de verão) | `http://localhost:5180/?r=maison-aurea` |
 | `restaurantes/casa-do-sabor/` | Casa do Sabor (exemplo para mostrar a clientes) | `http://localhost:5173/?r=casa-do-sabor` |
 | `restaurantes/cantinho-da-bia/` | Cantinho da Bia (hamburgueria) | `http://localhost:5173/?r=cantinho-da-bia` |
 | `restaurantes/wish-burger/` | Wish Burguer (hamburgueria e bar, Canoas) | `http://localhost:5173/?r=wish-burger` |
@@ -58,7 +58,7 @@ O prato em 3D, a realidade aumentada, a sacola, o pedido, o Pix e o botão "volt
 - `items[].destaque: true`: o prato vira a "Assinatura da casa" no topo (use em um só).
 - `items[].harmonizacao`: aparece como "Harmoniza com…" na folha do prato.
 
-**Tema:** a Carta lê as mesmas variáveis (`--cream`, `--paper`, `--line`, `--primary`, `--primary-deep`, `--ink`, `--muted`, fontes) mais `--on-primary` (cor do texto sobre o dourado) e `--table-rough` (brilho da mesa do 3D). Veja `restaurantes/maison-aurea/tema.css` como modelo.
+**Tema:** a Carta lê as mesmas variáveis (`--cream`, `--paper`, `--line`, `--primary`, `--primary-deep`, `--ink`, `--muted`, fontes) mais `--on-primary` (cor do texto sobre o dourado) e `--table-rough` (brilho da mesa do 3D). Veja `restaurantes/maison-aurea/tema.css` (claro, marfim, coral e água-marinha) como modelo.
 
 ### Pratos 3D de demonstração (`ferramentas/prato-lab/`)
 
