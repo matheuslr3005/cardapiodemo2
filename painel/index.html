@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ec">
+  <meta name="robots" content="noindex">
+  <title>Painel · Primavista</title>
+  <link rel="icon" href="../marca/primavista-simbolo.svg" type="image/svg+xml">
+  <script>
+    // aplica o tema (claro por padrão) antes de desenhar a página, para não piscar
+    try { document.documentElement.dataset.tema = localStorage.getItem('pv_tema') || 'claro'; } catch { document.documentElement.dataset.tema = 'claro'; }
+  </script>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <!-- entrada -->
+  <main class="entrada" id="entrada" hidden>
+    <form class="entrada-caixa" id="form-login" novalidate>
+      <img class="entrada-olho" src="../marca/primavista-simbolo-claro.svg" alt="Primavista" width="84">
+      <h1>Olá! Entre para<br>ver os pedidos.</h1>
+      <p class="suave">Painel do restaurante</p>
+      <label class="campo">E-mail
+        <input name="email" type="email" autocomplete="username" required>
+      </label>
+      <label class="campo">Senha
+        <input name="senha" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="erro" id="erro-login" role="alert" hidden></p>
+      <button class="botao" type="submit" id="entrar">Entrar</button>
+      <div class="google" id="google-bloco" hidden>
+        <p class="ou"><span>ou</span></p>
+        <div id="google-botao"></div>
+      </div>
+    </form>
+  </main>
+
+  <!-- painel -->
+  <div class="app" id="app" hidden>
+    <header class="topo">
+      <div class="marca">
+        <img id="logo" alt="" width="40" height="40">
+        <div>
+          <p class="loja-nome" id="nome-loja"></p>
+          <p class="saudacao" id="saudacao"></p>
+        </div>
+      </div>
+      <div class="controles">
+        <span class="aovivo" id="conexao" title="Conexão em tempo real"><i></i><span id="conexao-texto">Conectando</span></span>
+        <button class="chave" id="loja" type="button" role="switch" aria-checked="true">
+          <span class="trilho"><i></i></span><span id="loja-texto">Loja aberta</span>
+        </button>
+        <button class="icone" id="som" type="button" aria-label="Ligar o som dos avisos" title="Ligar o som dos avisos"></button>
+        <button class="icone" id="tema" type="button" aria-label="Trocar entre claro e escuro" title="Trocar entre claro e escuro"></button>
+        <button class="icone" id="sair" type="button" aria-label="Sair" title="Sair"></button>
+      </div>
+    </header>
+
+    <nav class="abas" id="abas" role="tablist" aria-label="Seções">
+      <span class="aba-fundo" id="aba-fundo" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" data-aba="pedidos">Pedidos <b id="contador" hidden></b></button>
+      <button role="tab" aria-selected="false" data-aba="cardapio" data-dono>Cardápio</button>
+      <button role="tab" aria-selected="false" data-aba="hoje" data-dono>Hoje</button>
+    </nav>
+
+    <!-- pedidos -->
+    <section id="aba-pedidos" class="aba">
+      <div class="resumo-fila" id="resumo-fila"></div>
+      <div class="quadro" id="quadro"></div>
+      <details class="finalizados" id="finalizados">
+        <summary><span>Finalizados hoje</span> <b id="finalizados-n"></b></summary>
+        <div class="lista-final" id="lista-final"></div>
+      </details>
+      <div class="vazio" id="vazio" hidden>
+        <div class="vazio-ico" aria-hidden="true"></div>
+        <h2>Tudo calmo por aqui</h2>
+        <p>Quando um pedido chegar, ele aparece aqui na hora e o painel avisa.</p>
+      </div>
+    </section>
+
+    <!-- cardápio -->
+    <section id="aba-cardapio" class="aba" hidden>
+      <div class="cabeca-aba">
+        <div>
+          <h2>Cardápio</h2>
+          <p class="suave">Mude o preço ou pause um prato. O cardápio do cliente atualiza na hora.</p>
+        </div>
+      </div>
+      <div class="itens" id="itens-cardapio"></div>
+      <section class="bloco">
+        <h3>Tempo de preparo</h3>
+        <p class="suave">A previsão que o cliente vê depois de fazer o pedido.</p>
+        <label class="campo inline">Minutos
+          <input id="tempo-preparo" type="number" min="5" max="180" step="1">
+        </label>
+      </section>
+      <section class="bloco">
+        <h3>Aviso automático no WhatsApp</h3>
+        <p class="suave" id="zap-estado"></p>
+        <form class="zap-teste" id="zap-teste" novalidate>
+          <label class="campo inline">Seu WhatsApp com DDD
+            <input id="zap-numero" type="tel" inputmode="tel" placeholder="(51) 99999-0000" maxlength="20">
+          </label>
+          <button class="botao" type="submit" id="zap-enviar">Enviar mensagem de teste</button>
+        </form>
+      </section>
+    </section>
+
+    <!-- hoje -->
+    <section id="aba-hoje" class="aba" hidden>
+      <div class="cabeca-aba">
+        <div><h2>Resumo do dia</h2><p class="suave" id="dia-texto"></p></div>
+        <label class="campo inline dia">Dia <input type="date" id="dia"></label>
+      </div>
+      <div class="numeros" id="numeros"></div>
+      <div class="grade-2">
+        <section class="bloco"><h3>Pedidos por hora</h3><div class="barras" id="barras" aria-hidden="true"></div></section>
+        <section class="bloco"><h3>Mais pedidos</h3><ol class="ranking" id="ranking"></ol></section>
+      </div>
+    </section>
+  </div>
+
+  <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+  <div class="ticket" id="ticket" aria-hidden="true"></div>
+  <script type="module" src="painel.js"></script>
+</body>
+</html>

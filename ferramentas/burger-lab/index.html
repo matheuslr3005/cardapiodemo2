@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burger Lab · Primavista</title>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <style>
+    body { margin: 0; background: #0e0c0b; color: #f4f1ec; font-family: system-ui, sans-serif; display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 16px; }
+    #stage canvas { display: block; max-width: 100%; height: auto !important; }
+    button { margin: 0 6px 6px 0; padding: 8px 12px; border: 0; background: #ff5b1f; color: #0e0c0b; font-weight: 700; cursor: pointer; }
+    pre { margin: 0; height: 60vh; overflow: auto; font-size: 12px; color: #8c847c; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div>
+    <button data-b="x-bacon">X-Bacon</button><button data-b="smash-duplo">Smash Duplo</button><button data-b="crispy-chicken">Crispy Chicken</button>
+    <br><button data-b="batata-rustica">Batata</button><button data-b="aneis-de-cebola">Anéis</button><button data-b="milkshake-chocolate">Milkshake</button><button data-b="refrigerante-lata">Lata</button>
+    <br><button id="girar">Girar</button><button id="gerar">Gerar tudo (GLB, capa, quadros)</button>
+    <pre id="status"></pre>
+  </div>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

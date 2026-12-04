@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>AR Lab · Primavista</title>
+  <style>
+    body { margin: 16px; background: #0e0c0b; color: #f4f1ec; font-family: system-ui, sans-serif; }
+    button { padding: 8px 14px; border: 0; background: #ff5b1f; color: #0e0c0b; font-weight: 700; cursor: pointer; }
+    pre { color: #8c847c; font-size: 12px; white-space: pre-wrap; }
+  </style>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <h1>Gerar os arquivos USDZ do iPhone</h1>
+  <p>O iPhone só abre a realidade aumentada com USDZ. Sem um arquivo pronto, o navegador converte o modelo na hora do toque
+     (é a demora). Aqui a conversão é feita uma vez, com o mesmo conversor do model-viewer, e salva em <code>restaurantes/&lt;restaurante&gt;/ar/</code>.</p>
+  <p>Use: <code>?r=lax-burguer</code>. Precisa do receptor aberto (<code>node ferramentas/receptor.js</code>).</p>
+  <button id="gerar">Gerar USDZ de todos os pratos com AR</button>
+  <pre id="log"></pre>
+  <script type="module">
+    const RECEPTOR = 'http://127.0.0.1:5199/salvar';
+    const slug = new URLSearchParams(location.search).get('r') ?? 'lax-burguer';
+    const pasta = `restaurantes/${slug}`;
+    const log = (t) => { document.getElementById('log').textContent += t + '\n'; };
+
+    // mesma regra de js/ar.js: a maior medida horizontal do modelo vira a largura real do prato
+    const ajustar = (viewer, larguraCm) => {
+      const { x, z } = viewer.getDimensions();
+      const maior = Math.max(x, z);
+      if (!maior || !larguraCm) return;
+      const f = larguraCm / 100 / maior;
+      viewer.scale = `${f} ${f} ${f}`;
+    };
+
+    const gerar = async (item) => {
+      const origem = item.ar?.src ?? (item.view?.type === 'glb' ? item.view.src : null);
+      if (!origem) return;
+      const viewer = document.createElement('model-viewer');
+      viewer.setAttribute('src', `/${pasta}/${origem}`);
+      viewer.setAttribute('ar-scale', 'fixed');
+      viewer.style.cssText = 'width:120px;height:120px';
+      document.body.append(viewer);
+      await new Promise((ok, falha) => { viewer.addEventListener('load', ok, { once: true }); viewer.addEventListener('error', () => falha(new Error('modelo não carregou')), { once: true }); });
+      ajustar(viewer, item.ar?.larguraCm);
+      await new Promise((ok) => setTimeout(ok, 150)); // deixa a escala valer antes de exportar
+      const inicio = performance.now();
+      const url = await viewer.prepareUSDZ();
+      const blob = await (await fetch(url)).blob();
+      const ms = Math.round(performance.now() - inicio);
+      URL.revokeObjectURL(url);
+      const r = await fetch(`${RECEPTOR}?caminho=${encodeURIComponent(`${pasta}/ar/${item.id}.usdz`)}`, { method: 'POST', body: blob });
+      if (!r.ok) throw new Error(`receptor recusou (${r.status})`);
+      log(`${item.id}: ${(blob.size / 1024).toFixed(0)} KB, conversão ${ms} ms neste computador`);
+      viewer.remove();
+    };
+
+    document.getElementById('gerar').addEventListener('click', async () => {
+      try {
+        const menu = await (await fetch(`/${pasta}/menu.json`)).json();
+        for (const item of menu.items.filter((i) => i.ar)) await gerar(item);
+        log('PRONTO');
+        window.__fim = 'ok';
+      } catch (e) { log('ERRO: ' + e.message); window.__fim = 'erro ' + e.message; }
+    });
+  </script>
+</body>
+</html>

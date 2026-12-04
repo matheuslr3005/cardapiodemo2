@@ -1,0 +1,17 @@
+{
+  "name": "primavista-piloto",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Piloto Primavista: cardápio 3D com pedido, Pix e painel do restaurante",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-timeout=30000 server/test/api.test.js",
+    "receptor": "node ferramentas/receptor.js",
+    "backup": "node --disable-warning=ExperimentalWarning server/backup.js",
+    "usuarios": "node --disable-warning=ExperimentalWarning server/usuarios.js"
+  }
+}

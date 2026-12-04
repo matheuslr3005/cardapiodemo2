@@ -1,0 +1,172 @@
+{
+  "restaurant": {
+    "name": "Casa do Sabor",
+    "sub": "Cozinha de casa",
+    "logo": "marca/logo-mark.svg",
+    "favicon": "marca/favicon.svg",
+    "themeColor": "#FBF6EE",
+    "eyebrow": "Cardápio em 3D",
+    "heroTitle": "Veja o prato *antes* de pedir",
+    "tagline": "Toque em um prato e gire para ver de todos os ângulos",
+    "brandName": "Casa *do* Sabor",
+    "logoInverse": "marca/logo-mark-invertida.svg"
+  },
+  "categories": [
+    {
+      "id": "lanches",
+      "name": "Lanches",
+      "emoji": "🍔"
+    },
+    {
+      "id": "pizzas",
+      "name": "Pizzas",
+      "emoji": "🍕"
+    },
+    {
+      "id": "porcoes",
+      "name": "Porções e saladas",
+      "emoji": "🍟"
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "emoji": "🥤"
+    },
+    {
+      "id": "sobremesas",
+      "name": "Sobremesas",
+      "emoji": "🍮"
+    }
+  ],
+  "items": [
+    {
+      "id": "burger-casa",
+      "category": "lanches",
+      "name": "Burger da Casa",
+      "description": "Pão brioche, hambúrguer artesanal de 180g, queijo cheddar, alface, tomate e molho especial.",
+      "price": 32.9,
+      "photo": "fotos/burger.jpg",
+      "view": {
+        "type": "glb",
+        "src": "models/cheeseburger.glb",
+        "plate": true,
+        "scale": 1
+      },
+      "ar": { "larguraCm": 12 }
+    },
+    {
+      "id": "pizza-calabresa",
+      "category": "pizzas",
+      "name": "Pizza de Calabresa",
+      "description": "Molho de tomate artesanal, mussarela, calabresa fatiada e manjericão fresco.",
+      "price": 54,
+      "photo": "fotos/pizza.jpg",
+      "view": {
+        "type": "glb",
+        "src": "models/pizza.glb",
+        "plate": true,
+        "scale": 1.4
+      },
+      "ar": { "larguraCm": 30 }
+    },
+    {
+      "id": "pizza-margherita",
+      "category": "pizzas",
+      "name": "Pizza Margherita",
+      "description": "Massa de fermentação natural, molho de tomate, mussarela de búfala e manjericão.",
+      "price": 49.9,
+      "photo": "fotos/pizza-margherita.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/pizza-margherita.jpg"
+      }
+    },
+    {
+      "id": "batata-rustica",
+      "category": "porcoes",
+      "name": "Batata Rústica",
+      "description": "Palitos crocantes de batata com casca e três molhos da casa.",
+      "price": 28,
+      "photo": "fotos/batata-rustica.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/batata-rustica.jpg"
+      }
+    },
+    {
+      "id": "salada-colorida",
+      "category": "porcoes",
+      "name": "Salada da Casa",
+      "description": "Folhas, legumes frescos e brotos, com molho de ervas. Leve e cheia de cor.",
+      "price": 26.5,
+      "photo": "fotos/salada-colorida.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/salada-colorida.jpg"
+      }
+    },
+    {
+      "id": "limonada-rosa",
+      "category": "bebidas",
+      "name": "Limonada Rosa",
+      "description": "Limão siciliano, frutas vermelhas e gelo. Gelada e refrescante.",
+      "price": 13.9,
+      "photo": "fotos/limonada.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/limonada.jpg"
+      }
+    },
+    {
+      "id": "pudim",
+      "category": "sobremesas",
+      "name": "Pudim de Leite",
+      "description": "Pudim cremoso de leite condensado com calda de caramelo.",
+      "price": 14.5,
+      "photo": "fotos/pudim.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/pudim.jpg"
+      }
+    },
+    {
+      "id": "brownie-sorvete",
+      "category": "sobremesas",
+      "name": "Brownie com Sorvete",
+      "description": "Brownie de chocolate meio amargo, sorvete de creme, calda e morango.",
+      "price": 22,
+      "photo": "fotos/brownie.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/brownie.jpg"
+      }
+    }
+  ],
+  "_exemplos_de_view": {
+    "foto": {
+      "type": "photo",
+      "src": "fotos/meu-prato.jpg"
+    },
+    "fotos_360": {
+      "type": "spin",
+      "folder": "spin/meu-prato",
+      "frames": 36,
+      "ext": "jpg"
+    },
+    "modelo_3d": {
+      "type": "glb",
+      "src": "models/meu-prato.glb",
+      "plate": true,
+      "scale": 1
+    },
+    "demonstracao": {
+      "type": "demo",
+      "dish": "burger"
+    },
+    "ver_na_mesa_ar (dentro do item, ao lado de view)": {
+      "larguraCm": 12,
+      "src": "opcional: outro .glb só para a realidade aumentada",
+      "iosSrc": "opcional: .usdz já no tamanho real, para o iPhone"
+    }
+  }
+}

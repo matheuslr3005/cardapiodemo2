@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR" class="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ec">
+  <meta name="robots" content="noindex">
+  <title>Seu pedido · Primavista</title>
+  <link rel="icon" href="../marca/primavista-simbolo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../marca/primavista.css">
+  <link rel="stylesheet" href="pedido.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+  <main class="wrap" id="app" aria-live="polite">
+    <p class="pv-muted" id="carregando">Buscando o seu pedido…</p>
+
+    <section id="erro" hidden>
+      <p class="pv-kicker dot">Pedido não encontrado</p>
+      <h1 class="pv-title">Esse link não <em>abre nenhum pedido.</em></h1>
+      <p class="pv-muted">Confira se o endereço foi copiado inteiro, ou faça um novo pedido.</p>
+      <a class="pv-btn" href="/">Voltar ao cardápio</a>
+    </section>
+
+    <section id="pedido" hidden>
+      <header class="topo">
+        <p class="pv-kicker dot" id="restaurante"></p>
+        <p class="codigo"><span>Pedido</span><b id="codigo"></b></p>
+      </header>
+
+      <h1 class="pv-title situacao" id="situacao"></h1>
+      <p class="pv-muted apoio" id="apoio"></p>
+
+      <!-- Pix -->
+      <section class="pix" id="pix" hidden aria-labelledby="pix-titulo">
+        <div class="pix-topo">
+          <h2 class="pv-kicker" id="pix-titulo">Pague com Pix</h2>
+          <b class="pix-valor" id="pix-valor"></b>
+        </div>
+        <div class="pix-corpo">
+          <canvas id="pix-qr" width="320" height="320" aria-label="QR Code do Pix"></canvas>
+          <div class="pix-texto">
+            <p class="pv-muted">Abra o app do seu banco, escolha Pix e leia o QR, ou copie o código abaixo.</p>
+            <input id="pix-codigo" type="text" readonly aria-label="Pix copia e cola">
+            <button class="pv-btn" id="copiar" type="button">Copiar código</button>
+            <p class="pv-muted expira" id="expira"></p>
+          </div>
+        </div>
+        <div class="demo" id="demo" hidden>
+          <p><b>Modo demonstração.</b> Nenhum dinheiro é cobrado. Toque abaixo para fingir que o Pix foi pago.</p>
+          <button class="pv-btn ghost small" id="simular" type="button">Simular pagamento</button>
+        </div>
+      </section>
+
+      <!-- etapas -->
+      <ol class="etapas" id="etapas" aria-label="Etapas do pedido"></ol>
+
+      <!-- resumo -->
+      <section class="resumo" aria-labelledby="resumo-titulo">
+        <h2 class="pv-kicker" id="resumo-titulo">Resumo</h2>
+        <ul class="itens" id="itens"></ul>
+        <dl class="totais" id="totais"></dl>
+        <p class="detalhe" id="detalhe"></p>
+        <p class="detalhe pv-muted" id="obs" hidden></p>
+      </section>
+
+      <div class="acoes">
+        <a class="pv-btn ghost" href="/" id="novo-pedido">Fazer outro pedido</a>
+        <a class="pv-btn quiet" id="falar" href="#" target="_blank" rel="noopener" hidden>Falar com o restaurante</a>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <a class="pv-signature" href="https://primavista.com.br"><span>Acompanhamento por</span><img src="../marca/primavista-horizontal.svg" alt="Primavista"></a>
+    </footer>
+  </main>
+  <script type="module" src="pedido.js"></script>
+</body>
+</html>

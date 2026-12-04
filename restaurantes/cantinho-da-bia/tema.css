@@ -1,0 +1,52 @@
+/* Tema do Cantinho da Bia: rosa da logo, azul-bebê do anel e marrom do cabelo.
+   Fontes: Fredoka (títulos), Nunito (texto) e Pacifico (script, como o "Bia" da logo). */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap");
+
+:root {
+  --cream: #fff6f9;
+  --paper: #ffffff;
+  --sand: #fde6ee;
+  --line: #f6d4e0;
+  --primary: #c93a6b;
+  --primary-deep: #a82c57;
+  --secondary: #3f6b84;
+  --accent: #bfe0f0;
+  --ink: #4a2a38;
+  --muted: #85606f;
+
+  --primary-rgb: 201, 58, 107;
+  --shadow-rgb: 170, 70, 110;
+  --shadow-deep-rgb: 110, 20, 55;
+  --hero-glow: #ee7ba4;
+  --hero-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M20 32C20 32 8 24 8 16.5C8 12.5 11 10 14 10C16.5 10 18.7 11.4 20 13.6C21.3 11.4 23.5 10 26 10C29 10 32 12.5 32 16.5C32 24 20 32 20 32Z' fill='%23fff' fill-opacity='.15'/%3E%3Ccircle cx='62' cy='54' r='4' fill='%23bfe0f0' fill-opacity='.55'/%3E%3Cpath d='M56 14l1.600 3.600L61 19.200l-3.400 1.600L56 24.400l-1.600-3.600L51 19.200l3.400-1.600Z' fill='%23fff' fill-opacity='.22'/%3E%3C/svg%3E");
+  --stage-1: #fffafc;
+  --stage-2: #fde9f0;
+  --stage-3: #f9d6e3;
+
+  --fog-color: #fbe3ec;
+  --table-color: #f4aac5;
+  --table-grain: 0;
+
+  --font-display: "Fredoka", ui-rounded, "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Pacifico", "Brush Script MT", cursive;
+
+  --radius-lg: 30px;
+  --radius-md: 22px;
+}
+
+/* palavras em destaque usam o script da logo */
+.brand-name em,
+.welcome-title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+}
+.welcome-title { font-weight: 600; letter-spacing: -0.01em; }
+.welcome-title em { font-size: 0.95em; line-height: 1.15; }
+.brand-name { font-weight: 600; letter-spacing: 0; }
+.reel-title, .cat-name, .sheet-row h2 { font-weight: 600; letter-spacing: 0; }
+
+/* a logo é um selo redondo: ganha mais espaço */
+.welcome-brand img { width: 96px; height: 96px; }
+.brand-sub { letter-spacing: 0.14em; }

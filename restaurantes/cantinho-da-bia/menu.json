@@ -1,0 +1,169 @@
+{
+  "restaurant": {
+    "name": "Cantinho da Bia",
+    "brandName": "Cantinho da *Bia*",
+    "sub": "Hamburgueria",
+    "logo": "marca/logo.png",
+    "favicon": "marca/logo.png",
+    "themeColor": "#FFF6F9",
+    "eyebrow": "Cardápio em 3D",
+    "heroTitle": "Veja o hambúrguer *antes* de pedir",
+    "tagline": "Toque em um lanche e gire para ver de todos os ângulos. Feito com carinho pela Bia.",
+    "stamp": "Gire o lanche",
+    "steps": [
+      "Toque no lanche",
+      "Gire com o dedo",
+      "Escolha com carinho"
+    ]
+  },
+  "categories": [
+    {
+      "id": "hamburgueres",
+      "name": "Hambúrgueres",
+      "emoji": "🍔"
+    },
+    {
+      "id": "porcoes",
+      "name": "Porções",
+      "emoji": "🍟"
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "emoji": "🥤"
+    },
+    {
+      "id": "sobremesas",
+      "name": "Sobremesas",
+      "emoji": "🍨"
+    }
+  ],
+  "items": [
+    {
+      "id": "classico-da-bia",
+      "category": "hamburgueres",
+      "name": "Clássico da Bia",
+      "description": "Pão macio, hambúrguer de 150g, queijo, alface, tomate e o molho da casa.",
+      "price": 29.9,
+      "photo": "fotos/classico-da-bia-3d.jpg",
+      "view": {
+        "type": "glb",
+        "src": "models/burger-classico.glb",
+        "plate": true,
+        "scale": 1
+      },
+      "ar": { "larguraCm": 11 }
+    },
+    {
+      "id": "duplo-cheddar",
+      "category": "hamburgueres",
+      "name": "Duplo Cheddar",
+      "description": "Dois hambúrgueres de 150g, cheddar derretido, picles e molho especial.",
+      "price": 38.9,
+      "photo": "fotos/duplo-cheddar-3d.jpg",
+      "view": {
+        "type": "glb",
+        "src": "models/duplo-cheeseburger.glb",
+        "plate": true,
+        "scale": 1
+      },
+      "ar": { "larguraCm": 12 }
+    },
+    {
+      "id": "bacon-lovers",
+      "category": "hamburgueres",
+      "name": "Bacon Lovers",
+      "description": "Hambúrguer suculento, bacon crocante, cheddar, picles e tomate no pão brioche.",
+      "price": 36.9,
+      "photo": "fotos/burger-bacon.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/burger-bacon.jpg"
+      }
+    },
+    {
+      "id": "crispy-chicken",
+      "category": "hamburgueres",
+      "name": "Crispy Chicken",
+      "description": "Frango empanado e crocante, salada de repolho roxo e molho levemente picante.",
+      "price": 31.9,
+      "photo": "fotos/burger-frango.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/burger-frango.jpg"
+      }
+    },
+    {
+      "id": "veggie-da-bia",
+      "category": "hamburgueres",
+      "name": "Veggie da Bia",
+      "description": "Hambúrguer de legumes e ervas no pão integral, com folhas frescas e tomate.",
+      "price": 29.9,
+      "photo": "fotos/burger-vegetariano.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/burger-vegetariano.jpg"
+      }
+    },
+    {
+      "id": "batata-cheddar",
+      "category": "porcoes",
+      "name": "Batata com Cheddar",
+      "description": "Batatas douradas e crocantes cobertas de cheddar cremoso e salsinha.",
+      "price": 24.0,
+      "photo": "fotos/batata-cheddar.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/batata-cheddar.jpg"
+      }
+    },
+    {
+      "id": "aneis-crocantes",
+      "category": "porcoes",
+      "name": "Anéis Crocantes",
+      "description": "Porção de anéis empanados e sequinhos, com molho da casa para mergulhar.",
+      "price": 22.0,
+      "photo": "fotos/aneis-crocantes.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/aneis-crocantes.jpg"
+      }
+    },
+    {
+      "id": "milkshake-chocolate",
+      "category": "bebidas",
+      "name": "Milkshake de Chocolate",
+      "description": "Sorvete cremoso batido com calda de chocolate. Servido bem gelado.",
+      "price": 18.9,
+      "photo": "fotos/milkshake-chocolate.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/milkshake-chocolate.jpg"
+      }
+    },
+    {
+      "id": "shake-vermelhas",
+      "category": "bebidas",
+      "name": "Shake de Frutas Vermelhas",
+      "description": "Frutas vermelhas batidas com leite gelado e folhinhas de hortelã.",
+      "price": 17.9,
+      "photo": "fotos/smoothie.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/smoothie.jpg"
+      }
+    },
+    {
+      "id": "taca-sorvete",
+      "category": "sobremesas",
+      "name": "Taça de Sorvete Colorida",
+      "description": "Três bolas de sorvete, confeitos coloridos e crocante de waffle.",
+      "price": 19.9,
+      "photo": "fotos/sorvete.jpg",
+      "view": {
+        "type": "photo",
+        "src": "fotos/sorvete.jpg"
+      }
+    }
+  ]
+}

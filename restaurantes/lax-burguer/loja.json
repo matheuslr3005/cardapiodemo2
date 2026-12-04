@@ -1,0 +1,20 @@
+{
+  "aberta": true,
+  "modos": ["mesa", "retirada", "delivery"],
+  "mesas": 12,
+  "bairros": [
+    { "nome": "Centro", "taxa": 6 },
+    { "nome": "Niterói", "taxa": 8 },
+    { "nome": "Marechal Rondon", "taxa": 10 }
+  ],
+  "pedidoMinimoDelivery": 40,
+  "pagamentos": { "pix": true, "balcao": true, "entrega": ["Cartão na entrega", "Dinheiro"] },
+  "tempoPreparoMin": 25,
+  "whatsapp": "",
+  "pix": {
+    "chave": "00000000-0000-4000-8000-00000000a1b2",
+    "nome": "LAX BURGUER",
+    "cidade": "CANOAS",
+    "demo": true
+  }
+}

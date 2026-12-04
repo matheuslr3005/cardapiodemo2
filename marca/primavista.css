@@ -1,0 +1,73 @@
+/* PRIMAVISTA · base visual para as telas do produto (acompanhamento do pedido e painel do restaurante).
+   Manual de marca v1.0: Preto Brasa 60%, Osso 25%, Laranja Prima 10%. Archivo em duas larguras. Sem sombras, sem brilhos. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap");
+
+:root {
+  --pv-black: #0e0c0b;
+  --pv-paper: #f4f1ec;
+  --pv-orange: #ff5b1f;
+  --pv-orange-deep: #e2470f;
+  --pv-coal: #2a2522;
+  --pv-smoke: #8c847c;
+  --pv-raise: #171413;
+  --pv-line: #2a2522;
+  --pv-font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--pv-black); color: var(--pv-paper); font-family: var(--pv-font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img, svg { max-width: 100%; }
+
+.pv-title { margin: 0; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.05; text-wrap: balance; }
+.pv-title em { font-style: normal; color: var(--pv-orange); }
+.pv-kicker { margin: 0; font-stretch: 125%; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pv-smoke); }
+.pv-kicker.dot::before { content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.9em; border-radius: 50%; background: var(--pv-orange); }
+.pv-muted { color: var(--pv-smoke); }
+
+.pv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px;
+  border: 1.5px solid var(--pv-orange); border-radius: 999px;
+  background: var(--pv-orange); color: #17140f;
+  font-stretch: 125%; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  cursor: pointer;
+}
+.pv-btn:active { transform: scale(0.98); }
+.pv-btn.ghost { background: transparent; color: var(--pv-paper); border-color: var(--pv-paper); }
+.pv-btn.quiet { background: transparent; color: var(--pv-smoke); border-color: #3a3430; }
+.pv-btn.danger { background: transparent; color: #ff9a8d; border-color: #7a3a31; }
+.pv-btn:disabled { opacity: 0.45; cursor: default; }
+.pv-btn.small { min-height: 36px; padding: 0 14px; font-size: 0.62rem; }
+:focus-visible { outline: 3px solid var(--pv-orange); outline-offset: 2px; }
+
+.pv-field { display: block; margin-bottom: 14px; font-size: 0.78rem; font-weight: 700; color: #c9c2ba; }
+.pv-field input, .pv-field select, .pv-field textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 13px 14px;
+  border: 1.5px solid #3a3430; border-radius: 0; background: var(--pv-black); color: var(--pv-paper); font-size: 16px; font-weight: 500;
+}
+.pv-field input:focus, .pv-field select:focus, .pv-field textarea:focus { outline: 2px solid var(--pv-orange); outline-offset: 0; }
+
+.pv-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--pv-orange); color: #17140f; font-stretch: 125%; font-weight: 800; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.pv-tag.line { background: transparent; border: 1.5px solid var(--pv-paper); color: var(--pv-paper); }
+.pv-tag.dim { background: var(--pv-coal); color: var(--pv-paper); }
+
+.pv-signature { display: inline-flex; align-items: center; gap: 10px; color: var(--pv-smoke); text-decoration: none; font-stretch: 125%; font-weight: 600; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.pv-signature img { display: block; height: 14px; width: auto; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* versão clara (mesma estética do painel): troca os papéis das cores e suaviza as formas */
+html.claro {
+  --pv-black: #f4f1ec; --pv-paper: #17140f; --pv-raise: #ffffff; --pv-line: #e4dfd6; --pv-coal: #e4dfd6; --pv-smoke: #756d64;
+  color-scheme: light;
+}
+html.claro .pv-title { font-stretch: 100%; text-transform: none; font-weight: 800; letter-spacing: -0.02em; }
+html.claro .pv-title em { color: var(--pv-orange-deep, #e2470f); }
+html.claro .pv-kicker { font-stretch: 100%; text-transform: none; letter-spacing: 0.02em; font-size: 0.85rem; font-weight: 600; }
+html.claro .pv-btn { font-stretch: 100%; text-transform: none; letter-spacing: 0; font-size: 0.98rem; font-weight: 700; min-height: 50px; box-shadow: 0 10px 22px -12px rgba(255, 91, 31, 0.85); }
+html.claro .pv-btn.ghost, html.claro .pv-btn.quiet { box-shadow: none; border-color: var(--pv-line); background: #fff; }
+html.claro .pv-signature, html.claro .pv-tag { font-stretch: 100%; letter-spacing: 0.04em; text-transform: none; }

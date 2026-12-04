@@ -1,0 +1,10 @@
+.git
+node_modules
+server/dados
+_backup
+_publicar
+_trabalho
+_comercial
+ferramentas
+scripts
+*.zip

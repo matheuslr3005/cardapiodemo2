@@ -1,0 +1,167 @@
+{
+  "restaurant": {
+    "name": "Lax Burguer",
+    "brandName": "*LAX* BURGUER",
+    "sub": "Hamburgueria · Canoas",
+    "logo": "marca/logo.svg",
+    "favicon": "marca/logo.svg",
+    "themeColor": "#0E0C0B",
+    "eyebrow": "Cardápio 3D · Sem app",
+    "heroTitle": "Veja o hambúrguer *antes* de pedir.",
+    "tagline": "Aponte a câmera. O prato aparece na sua mesa, no tamanho real.",
+    "chamada": "Escolha e peça pelo celular",
+    "assinatura": "primavista"
+  },
+  "categories": [
+    {
+      "id": "hamburgueres",
+      "name": "Hambúrgueres",
+      "emoji": "🍔"
+    },
+    {
+      "id": "porcoes",
+      "name": "Porções",
+      "emoji": "🍟"
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "emoji": "🥤"
+    }
+  ],
+  "items": [
+    {
+      "id": "x-bacon",
+      "category": "hamburgueres",
+      "name": "X-Bacon",
+      "description": "Blend bovino de 150 g, cheddar derretido, três fatias de bacon crocante, tomate, alface e molho da casa no pão brioche com gergelim.",
+      "price": 34.9,
+      "photo": "fotos/x-bacon.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/x-bacon.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/x-bacon.glb"
+      },
+      "ar": {
+        "larguraCm": 12,
+        "nota": "Modelo 3D de demonstração do piloto.",
+        "iosSrc": "ar/x-bacon.usdz"
+      }
+    },
+    {
+      "id": "smash-duplo",
+      "category": "hamburgueres",
+      "name": "Smash Duplo",
+      "description": "Dois smashes de 90 g com a borda crocante, cheddar duplo, picles, cebola e molho especial no pão de batata.",
+      "price": 39.9,
+      "photo": "fotos/smash-duplo.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/smash-duplo.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/smash-duplo.glb"
+      },
+      "ar": {
+        "larguraCm": 12,
+        "nota": "Modelo 3D de demonstração do piloto.",
+        "iosSrc": "ar/smash-duplo.usdz"
+      }
+    },
+    {
+      "id": "crispy-chicken",
+      "category": "hamburgueres",
+      "name": "Crispy Chicken",
+      "description": "Frango empanado e crocante, repolho roxo, picles, alface e maionese defumada no pão brioche.",
+      "price": 32.9,
+      "photo": "fotos/crispy-chicken.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/crispy-chicken.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/crispy-chicken.glb"
+      },
+      "ar": {
+        "larguraCm": 14,
+        "nota": "Modelo 3D de demonstração do piloto.",
+        "iosSrc": "ar/crispy-chicken.usdz"
+      }
+    },
+    {
+      "id": "batata-rustica",
+      "category": "porcoes",
+      "name": "Batata Rústica",
+      "description": "Batatas em palito grosso, douradas por fora e macias por dentro, com sal e páprica defumada. Serve bem duas pessoas.",
+      "price": 22.9,
+      "photo": "fotos/batata-rustica.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/batata-rustica.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/batata-rustica.glb"
+      },
+      "ar": {
+        "larguraCm": 11,
+        "nota": "Modelo 3D de demonstração do piloto.",
+        "iosSrc": "ar/batata-rustica.usdz"
+      }
+    },
+    {
+      "id": "aneis-de-cebola",
+      "category": "porcoes",
+      "name": "Anéis de Cebola",
+      "description": "Anéis empanados na hora, bem crocantes, acompanham o molho especial da casa.",
+      "price": 24.9,
+      "photo": "fotos/aneis-de-cebola.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/aneis-de-cebola.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/aneis-de-cebola.glb"
+      },
+      "ar": {
+        "larguraCm": 15,
+        "nota": "Modelo 3D de demonstração do piloto.",
+        "iosSrc": "ar/aneis-de-cebola.usdz"
+      }
+    },
+    {
+      "id": "milkshake-chocolate",
+      "category": "bebidas",
+      "name": "Milkshake de Chocolate",
+      "description": "Sorvete de baunilha batido com chocolate belga, chantilly, calda e cereja. 400 ml.",
+      "price": 19.9,
+      "photo": "fotos/milkshake-chocolate.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/milkshake-chocolate.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/milkshake-chocolate.glb"
+      },
+      "ar": {
+        "larguraCm": 8,
+        "nota": "Modelo 3D de demonstração do piloto.",
+        "iosSrc": "ar/milkshake-chocolate.usdz"
+      }
+    },
+    {
+      "id": "refrigerante-lata",
+      "category": "bebidas",
+      "name": "Refrigerante Lata",
+      "description": "Lata de 350 ml, bem gelada. Pergunte pelos sabores disponíveis.",
+      "price": 6.9,
+      "photo": "fotos/refrigerante-lata.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/refrigerante-lata.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/refrigerante-lata.glb"
+      },
+      "ar": {
+        "larguraCm": 7,
+        "nota": "Modelo 3D de demonstração do piloto.",
+        "iosSrc": "ar/refrigerante-lata.usdz"
+      }
+    }
+  ]
+}

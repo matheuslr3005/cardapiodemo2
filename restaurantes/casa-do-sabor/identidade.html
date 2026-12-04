@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Identidade visual · Casa do Sabor</title>
+  <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .board { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+    .board section { margin-top: 56px; }
+    .board h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 5vw, 2.3rem); letter-spacing: -0.02em; }
+    .kicker { display: block; margin-bottom: 10px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); }
+    .lead { margin-top: 10px; max-width: 58ch; color: var(--muted); }
+
+    .lockup { display: inline-flex; align-items: center; gap: 0.32em; font-size: var(--s, 28px); line-height: 1; }
+    .lockup img { width: 1.5em; height: 1.5em; }
+    .lockup .t { display: flex; flex-direction: column; gap: 0.2em; }
+    .lockup .n { font-family: var(--font-display); font-weight: 600; font-size: 1em; letter-spacing: -0.01em; white-space: nowrap; }
+    .lockup .n em { font-weight: 500; color: var(--primary); }
+    .lockup .s { font-size: 0.34em; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+    .lockup.stack { flex-direction: column; text-align: center; gap: 0.35em; }
+    .lockup.stack img { width: 2.6em; height: 2.6em; }
+    .lockup.stack .t { align-items: center; }
+    .lockup.on-tomato .n, .lockup.on-tomato .s { color: var(--cream); }
+    .lockup.on-tomato .n em { color: var(--accent); }
+    .lockup.on-ink .n, .lockup.on-ink .s { color: var(--cream); }
+
+    .hero-logo { display: grid; place-items: center; min-height: 280px; margin-top: 22px; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+    .concept { display: grid; gap: 12px; margin-top: 18px; }
+    .concept div { padding: 16px 18px; border-radius: var(--radius-md); background: var(--paper); border: 1px solid var(--line); }
+    .concept b { display: block; font-family: var(--font-display); font-size: 1.05rem; }
+    .concept span { color: var(--muted); font-size: 0.9rem; }
+
+    .tiles { display: grid; gap: 14px; margin-top: 22px; }
+    .tile { display: grid; place-items: center; min-height: 190px; padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+    .tile.cream { background: var(--cream); }
+    .tile.white { background: var(--paper); }
+    .tile.tomato { background: var(--primary); border-color: var(--primary); }
+    .tile.ink { background: var(--ink); border-color: var(--ink); }
+    .tile.sand { background: var(--sand); }
+    .app-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 24px -10px rgba(88, 52, 24, 0.5); }
+
+    .swatches { display: grid; gap: 12px; margin-top: 22px; grid-template-columns: repeat(2, 1fr); }
+    .swatch { overflow: hidden; border-radius: var(--radius-md); background: var(--paper); border: 1px solid var(--line); }
+    .swatch i { display: block; height: 96px; }
+    .swatch div { padding: 12px 14px 14px; }
+    .swatch b { display: block; font-size: 0.95rem; }
+    .swatch code { font-size: 0.8rem; color: var(--muted); }
+    .swatch small { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--muted); }
+
+    .type { display: grid; gap: 14px; margin-top: 22px; }
+    .type article { padding: 24px; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); }
+    .type .big { font-size: 4.2rem; line-height: 1; }
+    .type .meta { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+    .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+    .display em { font-weight: 500; color: var(--primary); }
+
+    .parts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; padding: 26px; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); }
+    .btn { padding: 12px 22px; border: 0; border-radius: 999px; background: var(--primary); color: var(--cream); font-weight: 700; cursor: pointer; }
+    .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .btn.sun { background: var(--accent); color: var(--ink); }
+    .parts .chip-3d { position: static; border: 1px solid var(--line); }
+    .shapes { display: flex; gap: 14px; align-items: end; margin-left: auto; }
+    .shapes .arch { width: 54px; height: 76px; border-radius: 999px 999px 10px 10px; background: var(--primary); }
+    .shapes .arch.b { background: var(--secondary); height: 62px; }
+    .shapes .arch.c { background: var(--accent); height: 90px; }
+    .shapes .dot { width: 54px; height: 54px; border-radius: 50%; background: var(--sand); box-shadow: inset 0 0 0 8px var(--cream), 0 0 0 1px var(--line); }
+
+    .pattern { height: 120px; margin-top: 22px; border-radius: var(--radius-lg); background-color: var(--primary); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M12 56V30a14 14 0 0 1 28 0v26Z' fill='%23fbf6ee' fill-opacity='.14'/%3E%3Ccircle cx='50' cy='16' r='5' fill='%23f2b33d' fill-opacity='.55'/%3E%3C/svg%3E"); }
+
+    .apps { display: grid; gap: 16px; margin-top: 22px; }
+    .tent { display: grid; justify-items: center; gap: 14px; padding: 34px 24px 28px; border-radius: 34px 34px 18px 18px; background: var(--primary); color: var(--cream); text-align: center; box-shadow: var(--shadow-lift); }
+    .tent h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.02em; max-width: 12ch; }
+    .tent h3 em { color: var(--accent); font-weight: 500; }
+    .tent .qr { padding: 12px; border-radius: 22px; background: var(--cream); }
+    .tent .qr img { display: block; width: 150px; height: 150px; }
+    .tent small { opacity: 0.85; font-size: 0.8rem; }
+    .voice { padding: 24px; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); }
+    .voice li { margin: 8px 0 0 18px; color: var(--muted); }
+    .voice li b { color: var(--ink); }
+    .voice p { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--cream); font-family: var(--font-display); font-style: italic; }
+
+    @media (min-width: 720px) {
+      .concept { grid-template-columns: repeat(3, 1fr); }
+      .tiles { grid-template-columns: repeat(3, 1fr); }
+      .tiles .wide { grid-column: span 2; }
+      .swatches { grid-template-columns: repeat(3, 1fr); }
+      .type { grid-template-columns: 1fr 1fr; }
+      .apps { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html?r=casa-do-sabor" aria-label="Voltar ao cardápio">
+      <img src="marca/logo-mark.svg" alt="" width="38" height="38">
+      <span class="brand-text"><span class="brand-name">Casa <em>do</em> Sabor</span><span class="brand-sub">Identidade visual</span></span>
+    </a>
+  </header>
+
+  <main class="board">
+    <section style="margin-top:28px">
+      <span class="kicker">Marca</span>
+      <h2>Uma porta aberta, um prato quente.</h2>
+      <p class="lead">A logo junta o que a Casa do Sabor promete: o arco de uma porta de casa, um prato no centro e o vapor de comida recém-saída do fogo.</p>
+      <div class="hero-logo"><div class="lockup" style="--s: 54px"><img src="marca/logo-mark.svg" alt=""><span class="t"><span class="n">Casa <em>do</em> Sabor</span><span class="s">Cozinha de casa</span></span></div></div>
+      <div class="concept">
+        <div><b>O arco</b><span>Porta ou janela de casa. Dá o acolhimento e a forma que se repete no cardápio inteiro.</span></div>
+        <div><b>O prato</b><span>Círculo cheio, visto de cima. A gema mostarda no centro lembra um sol e um ponto de sabor.</span></div>
+        <div><b>O vapor</b><span>Três fios curtos: comida quente, fresca, pronta para servir.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="kicker">Versões da logo</span>
+      <h2>Para cada fundo, uma versão.</h2>
+      <div class="tiles">
+        <div class="tile white wide"><div class="lockup" style="--s: 34px"><img src="marca/logo-mark.svg" alt=""><span class="t"><span class="n">Casa <em>do</em> Sabor</span><span class="s">Cozinha de casa</span></span></div></div>
+        <div class="tile cream"><div class="lockup stack" style="--s: 26px"><img src="marca/logo-mark.svg" alt=""><span class="t"><span class="n">Casa <em>do</em> Sabor</span><span class="s">Cozinha de casa</span></span></div></div>
+        <div class="tile tomato"><div class="lockup stack on-tomato" style="--s: 26px"><img src="marca/logo-mark-invertida.svg" alt=""><span class="t"><span class="n">Casa <em>do</em> Sabor</span><span class="s">Cozinha de casa</span></span></div></div>
+        <div class="tile ink"><div class="lockup on-ink" style="--s: 21px"><img src="marca/logo-mark-invertida.svg" alt=""><span class="t"><span class="n">Casa <em style="color:var(--accent)">do</em> Sabor</span><span class="s">Cozinha de casa</span></span></div></div>
+        <div class="tile sand"><img class="app-icon" src="marca/favicon.svg" alt="Ícone do aplicativo"></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="kicker">Cores</span>
+      <h2>Quente, clara e apetitosa.</h2>
+      <p class="lead">Creme como base, terracota como assinatura. Mostarda e verde-manjericão entram só em pequenos detalhes.</p>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#C93E24"></i><div><b>Tomate</b><code>#C93E24</code><small>Cor principal: preços, destaques, botões.</small></div></div>
+        <div class="swatch"><i style="background:#FBF6EE"></i><div><b>Creme</b><code>#FBF6EE</code><small>Fundo de todas as telas.</small></div></div>
+        <div class="swatch"><i style="background:#F2B33D"></i><div><b>Mostarda</b><code>#F2B33D</code><small>Brilho e foco. Use pouco.</small></div></div>
+        <div class="swatch"><i style="background:#2F5D3A"></i><div><b>Manjericão</b><code>#2F5D3A</code><small>Selos e informações de apoio.</small></div></div>
+        <div class="swatch"><i style="background:#2B1D14"></i><div><b>Tinta</b><code>#2B1D14</code><small>Textos e abas selecionadas.</small></div></div>
+        <div class="swatch"><i style="background:#F2E8D8"></i><div><b>Areia</b><code>#F2E8D8</code><small>Áreas de apoio e imagens vazias.</small></div></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="kicker">Tipografia</span>
+      <h2>Uma serifa com calor, uma sem serifa limpa.</h2>
+      <div class="type">
+        <article><div class="display big">Aa</div><p class="display" style="font-size:1.6rem;margin-top:8px">Veja o prato <em>antes</em> de pedir</p><p class="meta"><b>Fraunces</b> · títulos, nome dos pratos e logo. Peso 600, com <i>itálico</i> para destacar uma palavra.</p></article>
+        <article><div class="big" style="font-weight:700">Aa</div><p style="font-size:1.05rem;margin-top:8px;color:var(--muted)">Pão brioche, hambúrguer artesanal de 180g, queijo cheddar e molho especial.</p><p class="meta"><b>DM Sans</b> · descrições, preços, botões e interface. Pesos 400, 500 e 700.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <span class="kicker">Elementos</span>
+      <h2>Formas e peças que se repetem.</h2>
+      <div class="parts">
+        <button class="btn" type="button">Ver cardápio</button>
+        <button class="btn sun" type="button">Chamar garçom</button>
+        <button class="btn ghost" type="button">Saiba mais</button>
+        <span class="chip-3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5ZM4 7l8 4.5L20 7M12 11.5v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Ver em 3D</span>
+        <span class="price">R$ 32,90</span>
+        <div class="shapes" aria-hidden="true"><span class="arch"></span><span class="arch b"></span><span class="arch c"></span><span class="dot"></span></div>
+      </div>
+      <div class="pattern" role="img" aria-label="Padrão de arcos e pratos"></div>
+    </section>
+
+    <section>
+      <span class="kicker">Aplicações</span>
+      <h2>Da mesa para o celular.</h2>
+      <div class="apps">
+        <div class="tent">
+          <div class="lockup stack on-tomato" style="--s: 20px"><img src="marca/logo-mark-invertida.svg" alt=""><span class="t"><span class="n">Casa <em>do</em> Sabor</span></span></div>
+          <h3>Veja o prato <em>antes</em> de pedir</h3>
+          <div class="qr"><img src="qrcodes/qrcode-celular-wifi.png" alt="QR code de exemplo"></div>
+          <small>Escaneie e gire o prato em 3D</small>
+        </div>
+        <div class="voice">
+          <b style="font-family:var(--font-display);font-size:1.2rem">Tom de voz</b>
+          <ul>
+            <li><b>Acolhedor:</b> fala como quem recebe em casa.</li>
+            <li><b>Direto:</b> frases curtas, sem rodeio.</li>
+            <li><b>Apetitoso:</b> descreve o sabor, não só o ingrediente.</li>
+          </ul>
+          <p>“Pão brioche macio, carne suculenta e aquele cheddar derretendo.”</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="marca/logo-mark.svg" alt="" width="28" height="28">
+    <p><strong>Casa do Sabor</strong><br>Identidade visual · versão 1</p>
+  </footer>
+</body>
+</html>

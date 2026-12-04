@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primavista · Exemplos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <style>
+    /* Identidade PRIMAVISTA: preto, papel e um único laranja; Archivo expandida nos títulos. */
+    :root { --pv-black: #0e0c0b; --pv-paper: #f4f1ec; --pv-orange: #ff5b1f; --pv-stone: #8c847c; --pv-line: #2a2522; }
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100vh; background: var(--pv-black); color: var(--pv-paper); font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    main { max-width: 1040px; margin: 0 auto; padding: 44px 20px 56px; }
+    .kicker { font-stretch: 125%; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--pv-orange); }
+    .kicker::before { content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin-right: 1em; border-radius: 50%; background: var(--pv-orange); }
+    h1 { margin-top: 18px; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.03; font-size: clamp(1.9rem, 7vw, 3.4rem); text-wrap: balance; }
+    h1 em { font-style: normal; color: var(--pv-orange); }
+    .tagline { margin-top: 18px; font-stretch: 125%; font-weight: 500; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pv-stone); }
+    .lead { margin-top: 20px; max-width: 56ch; color: #c9c2ba; font-size: 1.05rem; }
+    .grid { display: grid; gap: 18px; margin-top: 40px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 2px solid var(--pv-line); color: inherit; text-decoration: none; background: var(--bg); transition: transform 0.25s, border-color 0.25s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--pv-orange); }
+    .card:focus-visible { outline: 3px solid var(--pv-orange); outline-offset: 3px; }
+    .cover { display: grid; place-items: center; min-height: 190px; padding: 24px; background: var(--brand); }
+    .cover img { width: 118px; height: 118px; border-radius: 50%; object-fit: contain; }
+    .cover img.mark { border-radius: 0; }
+    .info { padding: 22px 24px 24px; color: var(--ink); }
+    .info h2 { font-size: 1.4rem; letter-spacing: -0.01em; }
+    .info p { margin-top: 6px; color: var(--ink); opacity: 0.72; font-size: 0.95rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill { padding: 5px 12px; border-radius: 999px; background: rgba(127, 127, 127, 0.18); font-size: 0.8rem; font-weight: 600; }
+    .go { margin-top: 18px; font-weight: 700; color: var(--brand); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--pv-line); font-stretch: 125%; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--pv-stone); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Primavista · Exemplos</p>
+    <h1>O prato chega à mesa <em>antes do pedido.</em></h1>
+    <p class="tagline">Cardápio 3D · Realidade aumentada · Sem app</p>
+    <p class="lead">Cardápios feitos com a mesma tecnologia. Cada restaurante tem a própria marca, cores, fotos e pratos.</p>
+    <div class="grid" id="grid"></div>
+    <footer><span>Primavista</span><span>Uma solução Lax</span></footer>
+  </main>
+
+  <script>
+    // Para aparecer aqui, adicione o nome da pasta de restaurantes/ nesta lista.
+    const RESTAURANTES = ['lax-burguer', 'casa-do-sabor', 'cantinho-da-bia', 'wish-burger'];
+    const grid = document.getElementById('grid');
+
+    const themeVar = async (slug, name, fallback) => {
+      try {
+        const css = await (await fetch(`restaurantes/${slug}/tema.css`)).text();
+        const match = css.match(new RegExp(`${name}:\\s*([^;]+);`));
+        return match ? match[1].trim() : fallback;
+      } catch { return fallback; }
+    };
+
+    RESTAURANTES.forEach(async (slug) => {
+      const base = `restaurantes/${slug}/`;
+      const menu = await (await fetch(`${base}menu.json`)).json();
+      const r = menu.restaurant;
+      const [brand, bg, ink] = await Promise.all([
+        themeVar(slug, '--primary', '#c93e24'), themeVar(slug, '--cream', '#fbf6ee'), themeVar(slug, '--ink', '#2b1d14')
+      ]);
+
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = `index.html?r=${slug}`;
+      a.style.cssText = `--brand:${brand}; --bg:${bg}; --ink:${ink}`;
+      const isSvg = r.logo.endsWith('.svg');
+      a.innerHTML = `
+        <div class="cover"><img class="${isSvg ? 'mark' : ''}" alt="" src="${base}${r.logoInverse ?? r.logo}"></div>
+        <div class="info">
+          <h2></h2><p></p>
+          <div class="meta"><span class="pill"></span><span class="pill"></span></div>
+          <div class="go">Abrir cardápio →</div>
+        </div>`;
+      a.querySelector('h2').textContent = r.name;
+      a.querySelector('p').textContent = r.sub ?? '';
+      const pills = a.querySelectorAll('.pill');
+      pills[0].textContent = `${menu.items.length} itens`;
+      pills[1].textContent = `${menu.categories.length} categorias`;
+      grid.append(a);
+    });
+  </script>
+</body>
+</html>

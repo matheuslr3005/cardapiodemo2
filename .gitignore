@@ -1,0 +1,19 @@
+# dados e segredos (nunca vão para o repositório)
+server/dados/
+*.sqlite
+*.sqlite-*
+*.key
+.env
+.env.*
+# ferramentas locais e arquivos de trabalho
+ferramentas/tunel/
+_trabalho/
+.DS_Store
+.claude/
+# material comercial e versões antigas: ficam só no seu computador
+_comercial/
+_backup/
+_publicar/
+*.zip
+# conteúdo de terceiros usado só em demonstração local (fotos e logo tirados do Instagram do Wish)
+restaurantes/wish-burger/
