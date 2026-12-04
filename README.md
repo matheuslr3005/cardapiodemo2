@@ -8,6 +8,8 @@ Cardápio virtual para restaurantes. O cliente escaneia o QR code da mesa, abre 
 
 | Pasta | Restaurante | Endereço local |
 |---|---|---|
+| `restaurantes/lax-burguer/` | Lax Burguer (hamburgueria, layout **Reels**, tema claro) | `http://localhost:5180/?r=lax-burguer` |
+| `restaurantes/maison-aurea/` | Maison Aurea (restaurante premium fictício, layout **Carta**, tema escuro e dourado) | `http://localhost:5180/?r=maison-aurea` |
 | `restaurantes/casa-do-sabor/` | Casa do Sabor (exemplo para mostrar a clientes) | `http://localhost:5173/?r=casa-do-sabor` |
 | `restaurantes/cantinho-da-bia/` | Cantinho da Bia (hamburgueria) | `http://localhost:5173/?r=cantinho-da-bia` |
 | `restaurantes/wish-burger/` | Wish Burguer (hamburgueria e bar, Canoas) | `http://localhost:5173/?r=wish-burger` |
@@ -38,6 +40,38 @@ Abra http://localhost:5173/demo.html. Para testar no celular, conecte-o no mesmo
 - **`menu.json`**: `restaurant` (nome, `brandName` com `*destaque*`, subtítulo, `logo`, `logoInverse` opcional para fundo escuro, `eyebrow`, `heroTitle` e `tagline` da tela inicial, `chamada` = frase acima das categorias), `categories` e `items`.
 - **`tema.css`**: cores (`--primary`, `--cream`, `--ink`…), fontes, e cenário 3D (`--table-color`, `--fog-color`).
 - **`marca/`**, **`fotos/`**, **`models/`**, **`qrcodes/`**: arquivos do cliente.
+
+## Dois layouts: Reels e Carta
+
+O mesmo código tem duas "cascas" (layouts). Quem escolhe é o campo `restaurant.layout` do `menu.json`; sem ele, vale `reels`.
+
+| Layout | Para quem | Como é |
+|---|---|---|
+| `reels` (padrão) | hamburgueria, pizzaria, casual | tela de categorias + feed de pratos em tela cheia com vídeo, como nos Reels |
+| `carta` | restaurante premium, ticket alto | uma página só, editorial: marca no topo, "assinatura da casa" em destaque, abas de seção fixas, pratos em lista com foto em arco, serifa e dourado |
+
+O prato em 3D, a realidade aumentada, a sacola, o pedido, o Pix e o botão "voltar" são **iguais nos dois** (ficam em `js/core/`). Cada layout só desenha a lista: `js/layouts/reels.js` (+ `css/style.css`) e `js/layouts/carta.js` (+ `css/carta.css`). Para criar um terceiro layout, copie `carta.js`, registre-o em `LAYOUTS` no `js/app.js` e escreva o CSS com as variáveis do tema.
+
+**Campos extras que a Carta usa** (qualquer campo extra do item chega ao front):
+- `restaurant.eyebrow`, `heroTitle` (com `*destaque*`), `tagline`, `rodape`, `themeColor`, `assinatura: "primavista"`.
+- `categories[].nota`: linha pequena sob o título da seção.
+- `items[].destaque: true`: o prato vira a "Assinatura da casa" no topo (use em um só).
+- `items[].harmonizacao`: aparece como "Harmoniza com…" na folha do prato.
+
+**Tema:** a Carta lê as mesmas variáveis (`--cream`, `--paper`, `--line`, `--primary`, `--primary-deep`, `--ink`, `--muted`, fontes) mais `--on-primary` (cor do texto sobre o dourado) e `--table-rough` (brilho da mesa do 3D). Veja `restaurantes/maison-aurea/tema.css` como modelo.
+
+### Pratos 3D de demonstração (`ferramentas/prato-lab/`)
+
+A Maison Aurea não tem fotos reais: os 9 pratos são modelos 3D **gerados por código** (`ferramentas/prato-lab/lab.js`), só para demonstração. Para regenerar GLB, capas e quadros dos vídeos:
+
+```bash
+python3 -m http.server 5181 --bind 127.0.0.1 &      # serve a pasta do projeto
+node ferramentas/receptor.js &                       # recebe os arquivos gerados (porta 5199)
+# em outro script Playwright: abrir http://127.0.0.1:5181/ferramentas/prato-lab/index.html e chamar window.lab.gerar('<id>')
+ffmpeg -framerate 30 -i _trabalho/frames/<id>/%04d.jpg -c:v libx264 -crf 24 -pix_fmt yuv420p -an restaurantes/maison-aurea/videos/<id>.mp4
+```
+
+Para um restaurante de verdade, troque por fotos, vídeos e modelos do próprio prato (veja "Modelo 3D (`glb`)" abaixo). Os pratos de demonstração não têm arquivo `.usdz` do iPhone: o iOS converte na hora pelo `model-viewer`, o que ainda precisa ser testado em aparelho real.
 
 ## Como cada prato aparece em 3D
 
@@ -162,7 +196,11 @@ index.html        cardápio (escolhe o restaurante por ?r=)
 demo.html         vitrine dos exemplos
 qr.html           gerador de QR code
 css/style.css     visual base e variáveis de tema
-js/app.js         lista, abas, tema e tela do prato
+js/app.js         entrada: carrega o menu.json e monta o layout escolhido
+js/core/          partes comuns (prato em 3D, AR, sacola/pedido, histórico do botão voltar)
+js/layouts/       reels.js · carta.js (cada um desenha só a sua lista)
+css/carta.css     visual do layout Carta
+ferramentas/prato-lab/  gerador dos pratos 3D de demonstração
 js/viewer.js      cenário 3D (Three.js), fotos 360° e foto inclinável
 js/ar.js          "Ver na minha mesa" (realidade aumentada, model-viewer)
 scripts/          video-para-360.sh · preparar-publicacao.sh
@@ -172,6 +210,8 @@ restaurantes/
   casa-do-sabor/    menu.json · tema.css · marca/ · fotos/ · models/ · qrcodes/
   cantinho-da-bia/  menu.json · tema.css · marca/ · fotos/ · models/ · qrcodes/
   wish-burger/      menu.json · tema.css · marca/ · fotos/ · qrcodes/
+  lax-burguer/      menu.json · loja.json · tema.css · marca/ · fotos/ · videos/ · models/ · ar/   (com servidor)
+  maison-aurea/     menu.json · loja.json · tema.css · marca/ · fotos/ · videos/ · models/             (com servidor, layout carta)
 _backup/          cópia da versão original da Casa do Sabor
 ```
 

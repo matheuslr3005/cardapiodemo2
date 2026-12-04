@@ -1,0 +1,40 @@
+{
+  "aberta": true,
+  "modos": [
+    "mesa",
+    "retirada",
+    "delivery"
+  ],
+  "mesas": 20,
+  "bairros": [
+    {
+      "nome": "Moinhos de Vento",
+      "taxa": 10
+    },
+    {
+      "nome": "Bela Vista",
+      "taxa": 12
+    },
+    {
+      "nome": "Petrópolis",
+      "taxa": 12
+    }
+  ],
+  "pedidoMinimoDelivery": 80,
+  "pagamentos": {
+    "pix": true,
+    "balcao": true,
+    "entrega": [
+      "Cartão na entrega",
+      "Dinheiro"
+    ]
+  },
+  "tempoPreparoMin": 35,
+  "whatsapp": "",
+  "pix": {
+    "chave": "00000000-0000-4000-8000-00000000a2c3",
+    "nome": "MAISON AUREA",
+    "cidade": "PORTO ALEGRE",
+    "demo": true
+  }
+}

@@ -87,6 +87,41 @@ test('o servidor calcula o total: preço enviado pelo cliente é ignorado', asyn
   t.fechar();
 });
 
+test('Maison Aurea (layout "carta"): o cardápio traz layout e campos próprios, e o total sai do preço do servidor', async () => {
+  const t = await montar();
+  const { dados } = await t.chamar('/restaurantes/maison-aurea/menu.json');
+  assert.equal(dados.restaurant.layout, 'carta');
+  assert.equal(dados.items.length, 9);
+  const file = dados.items.find((i) => i.id === 'file-mignon-trufado');
+  assert.equal(file.destaque, true);
+  assert.equal(file.harmonizacao, 'Cabernet Sauvignon reserva');
+  assert.ok(!JSON.stringify(dados).includes('00000000-0000-4000'), 'a chave Pix não pode vazar');
+  assert.equal((await t.chamar('/restaurantes/maison-aurea/loja.json')).status, 404);
+
+  const r = await t.chamar('/api/r/maison-aurea/pedidos', { metodo: 'POST', corpo: pedidoMesa({ itens: [{ id: 'file-mignon-trufado', qtd: 2, preco: 1 }, { id: 'negroni-da-casa', qtd: 1 }] }) });
+  assert.equal(r.status, 201);
+  assert.equal(r.dados.pedido.total, 350, '2 × 148 + 54');
+  // um prato de outro restaurante não entra no pedido
+  const errado = await t.chamar('/api/r/maison-aurea/pedidos', { metodo: 'POST', corpo: pedidoMesa({ itens: [{ id: 'x-bacon', qtd: 1 }] }) });
+  assert.equal(errado.status, 400);
+  t.fechar();
+});
+
+test('todo restaurante com servidor tem os arquivos que o cardápio aponta (foto, vídeo, modelo 3D, logo)', () => {
+  const pasta = path.join(RAIZ, 'restaurantes');
+  for (const slug of fs.readdirSync(pasta)) {
+    const dir = path.join(pasta, slug);
+    if (!fs.existsSync(path.join(dir, 'menu.json')) || !fs.existsSync(path.join(dir, 'loja.json'))) continue;
+    const menu = JSON.parse(fs.readFileSync(path.join(dir, 'menu.json'), 'utf8'));
+    const arquivos = [menu.restaurant.logo, menu.restaurant.favicon];
+    for (const item of menu.items) arquivos.push(item.photo, item.video, item.view?.src, item.ar?.iosSrc);
+    for (const arq of arquivos.filter(Boolean)) assert.ok(fs.existsSync(path.join(dir, arq)), `${slug}: falta ${arq}`);
+    assert.ok(fs.existsSync(path.join(dir, 'tema.css')), `${slug}: falta tema.css`);
+    const cats = new Set(menu.categories.map((c) => c.id));
+    for (const item of menu.items) assert.ok(cats.has(item.category), `${slug}: ${item.id} aponta para categoria que não existe`);
+  }
+});
+
 test('validações do pedido', async () => {
   const t = await montar();
   const post = (corpo) => t.chamar('/api/r/lax-burguer/pedidos', { metodo: 'POST', corpo });

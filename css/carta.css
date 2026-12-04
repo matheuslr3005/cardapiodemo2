@@ -1,0 +1,235 @@
+/* Casca "Carta": cardápio editorial para restaurantes de ticket alto.
+   Só usa variáveis do tema (cores, fontes), então cada restaurante pode trocar a aparência no seu tema.css.
+   Variáveis lidas: --cream --paper --line --primary --primary-deep --ink --muted --on-primary --font-display --font-body */
+
+/* as variáveis ficam na raiz porque a folha do prato e a sacola ficam fora da página da carta */
+html[data-layout="carta"] {
+  --ouro: var(--primary);
+  --ouro-claro: var(--primary-deep, var(--primary));
+  --sobre: var(--on-primary, #fff);
+  --serifa: var(--font-display);
+}
+.carta {
+  --topo: calc(58px + env(safe-area-inset-top));
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* ---------- barra de cima ---------- */
+.carta-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--topo);
+  padding: env(safe-area-inset-top) 64px 0;
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.carta-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.carta-logo { width: 32px; height: 32px; flex: none; object-fit: contain; }
+.carta-marca-nome { font-family: var(--serifa); font-weight: 600; font-size: 1.12rem; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carta .carta-fab { position: absolute; right: 14px; top: calc(8px + env(safe-area-inset-top)); width: 42px; height: 42px; }
+
+/* ---------- a página que rola ---------- */
+.carta-pagina {
+  position: absolute;
+  inset: var(--topo) 0 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.carta-pagina::-webkit-scrollbar { display: none; }
+
+/* ---------- abertura ---------- */
+.carta-hero { padding: 40px 30px 6px; text-align: center; }
+.carta-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ouro-claro); }
+.carta-eyebrow::before, .carta-eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--ouro); opacity: 0.7; }
+.carta-title { margin-top: 18px; font-family: var(--serifa); font-weight: 500; font-size: clamp(2.5rem, 11.5vw, 3.2rem); line-height: 1.02; letter-spacing: -0.005em; }
+.carta-title em { font-style: italic; font-weight: 400; color: var(--ouro-claro); }
+.carta-tagline { max-width: 31ch; margin: 18px auto 0; font-weight: 300; font-size: 0.95rem; line-height: 1.65; color: var(--muted); }
+.carta-filete { position: relative; display: block; width: 100%; max-width: 220px; height: 1px; margin: 30px auto 0; background: linear-gradient(90deg, transparent, var(--ouro), transparent); }
+.carta-filete::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; background: var(--cream); border: 1px solid var(--ouro); transform: translate(-50%, -50%) rotate(45deg); }
+
+/* ---------- assinatura da casa ---------- */
+.carta-feat { padding: 34px 26px 14px; text-align: center; }
+.carta-feat-arco {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  border: 1px solid var(--ouro);
+  outline: 1px solid color-mix(in srgb, var(--ouro) 45%, transparent);
+  outline-offset: 7px;
+  background: var(--paper);
+  cursor: pointer;
+  box-shadow: 0 40px 60px -38px #000;
+}
+.carta-feat-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.carta-feat-texto { padding-top: 30px; }
+.carta-feat-selo { display: inline-flex; align-items: center; gap: 10px; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ouro-claro); }
+.carta-feat-selo::before, .carta-feat-selo::after { content: ""; width: 18px; height: 1px; background: var(--ouro); opacity: 0.7; }
+.carta-feat-nome { margin-top: 12px; font-family: var(--serifa); font-weight: 500; font-size: 2.05rem; line-height: 1.05; }
+.carta-feat-desc { max-width: 34ch; margin: 12px auto 0; font-weight: 300; font-size: 0.93rem; line-height: 1.65; color: var(--muted); }
+.carta-feat .carta-preco { display: block; margin-top: 14px; font-size: 1.6rem; }
+.carta-feat-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+
+.carta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--ouro);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ouro-claro);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.carta-btn svg { width: 18px; height: 18px; flex: none; }
+.carta-btn.primario { background: var(--ouro); color: var(--sobre); }
+.carta-btn:active { transform: scale(0.97); }
+
+/* ---------- abas das seções ---------- */
+.carta-abas {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin-top: 26px;
+  background: color-mix(in srgb, var(--cream) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.carta-abas-in { display: flex; gap: 6px; padding: 0 14px; overflow-x: auto; scrollbar-width: none; }
+.carta-abas-in::-webkit-scrollbar { display: none; }
+.carta-aba {
+  flex: none;
+  position: relative;
+  padding: 15px 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.carta-aba::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 7px; height: 1px; background: var(--ouro); transform: scaleX(0); transition: transform 0.3s; }
+.carta-aba[aria-current="true"] { color: var(--ouro-claro); }
+.carta-aba[aria-current="true"]::after { transform: scaleX(1); }
+
+/* ---------- seções e pratos ---------- */
+.carta-sec { padding-bottom: 6px; }
+.carta-sec-cab { padding: 40px 28px 10px; text-align: center; }
+.carta-sec-nome { font-family: var(--serifa); font-weight: 500; font-style: italic; font-size: 2rem; line-height: 1.1; }
+.carta-sec-nota { margin-top: 6px; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ouro-claro); }
+
+.carta-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px;
+  gap: 18px;
+  align-items: start;
+  margin: 0 22px;
+  padding: 22px 0 30px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.carta-sec .carta-item:last-child { border-bottom: 0; }
+.carta-item:focus-visible { outline: 1px solid var(--ouro); outline-offset: 2px; }
+.carta-item-nome { font-family: var(--serifa); font-weight: 600; font-size: 1.32rem; line-height: 1.12; }
+.carta-item-desc { margin-top: 8px; font-weight: 300; font-size: 0.84rem; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.carta-item-rodape { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; }
+.carta-preco { font-family: var(--serifa); font-weight: 600; font-size: 1.2rem; letter-spacing: 0.01em; color: var(--ouro-claro); font-variant-numeric: lining-nums; white-space: nowrap; }
+.carta-pills { display: flex; gap: 6px; }
+.carta-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.carta-pill svg { width: 11px; height: 11px; color: var(--ouro); }
+
+.carta-item-midia { position: relative; }
+.carta-item-arco {
+  width: 108px;
+  aspect-ratio: 4 / 5;
+  border-radius: 54px 54px 10px 10px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--ouro) 55%, transparent);
+}
+.carta-item-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.carta-item.esgotado { opacity: 0.55; }
+
+/* botão de pedir, sobreposto à base da foto */
+.carta-mini { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); z-index: 1; }
+.carta-add, .carta-qty {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--ouro);
+  border-radius: 999px;
+  background: var(--cream);
+  box-shadow: 0 8px 16px -8px #000;
+}
+.carta-add { justify-content: center; width: 36px; padding: 0; background: var(--ouro); color: var(--sobre); cursor: pointer; }
+.carta-add svg { width: 16px; height: 16px; }
+.carta-add:disabled { background: var(--paper); color: var(--muted); border-color: var(--line); }
+.carta-add:active { transform: scale(0.94); }
+.carta-qty { gap: 2px; padding: 2px; }
+.carta-qty[hidden], .carta-add[hidden] { display: none; }
+.carta-qbtn { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: var(--ouro); color: var(--sobre); font-size: 1.1rem; font-weight: 500; line-height: 1; cursor: pointer; }
+.carta-qbtn:first-child { background: transparent; color: var(--ouro-claro); }
+.carta-qlabel { min-width: 22px; text-align: center; font-weight: 500; font-size: 0.9rem; color: var(--ink); }
+
+/* ---------- rodapé ---------- */
+.carta-rodape { display: grid; justify-items: center; gap: 12px; padding: 44px 28px calc(48px + env(safe-area-inset-bottom)); text-align: center; }
+.carta-rodape::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--ouro); transform: rotate(45deg); }
+.carta-rodape-sub { font-family: var(--serifa); font-style: italic; font-size: 1.05rem; color: var(--muted); }
+.carta-rodape-nota { max-width: 34ch; font-weight: 300; font-size: 0.74rem; line-height: 1.6; color: var(--muted); opacity: 0.85; }
+.carta-assinatura { display: inline-flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--muted); text-decoration: none; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.7; }
+.carta-assinatura img { display: block; height: 16px; width: auto; filter: grayscale(1) brightness(1.6); }
+
+/* ---------- folha do prato: harmonização e pedido ---------- */
+.carta-harmo { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.carta-harmo-rot { flex: none; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ouro-claro); }
+.carta-harmo-txt { font-family: var(--serifa); font-style: italic; font-size: 1.08rem; color: var(--ink); }
+.carta-sheet-order { margin-top: 16px; }
+.carta-sheet-add, .carta-sheet-qty { display: flex; align-items: center; width: 100%; min-height: 52px; border-radius: 999px; }
+.carta-sheet-add { justify-content: center; gap: 10px; border: 0; background: var(--ouro); color: var(--sobre); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.carta-sheet-add svg { width: 18px; height: 18px; }
+.carta-sheet-add:disabled { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.carta-sheet-qty { justify-content: space-between; padding: 4px; border: 1px solid var(--ouro); }
+.carta-sheet-qty[hidden], .carta-sheet-add[hidden] { display: none; }
+.carta-sheet-qty .carta-qbtn { width: 42px; height: 42px; font-size: 1.3rem; }
+.carta-sheet-qty .carta-qlabel { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ouro-claro); }
+
+/* ---------- entrada suave ---------- */
+.carta .entra { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.carta .entra.visivel { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .carta .entra { opacity: 1; transform: none; transition: none; }
+  .carta-aba::after, .carta-btn { transition: none; }
+}
+
+/* computador: a carta continua em coluna estreita, como no celular */
+@media (min-width: 760px) {
+  .carta-title { font-size: 3.2rem; }
+}
+
+/* no computador a folha do prato vira coluna lateral: os blocos ocupam a largura toda */
+.sheet-extra { align-self: stretch; width: 100%; }

@@ -26,6 +26,8 @@ O código já está no GitHub, em um repositório **privado**: https://github.co
 | `LOJISTA_SENHA` | uma senha de **10 caracteres ou mais** (opcional; sem ela, só entra pelo Google) |
 | `SEM_ACESSOS_DEMO` | `1` (desliga os acessos de demonstração dono@ e cozinha@) |
 
+**Vários restaurantes no mesmo serviço.** Toda pasta de `restaurantes/` que tem `menu.json` e `loja.json` entra no banco sozinha no próximo boot (a `maison-aurea` é a segunda demo). O e-mail do dono é único no sistema inteiro, então cada restaurante precisa do seu: `LOJISTA_EMAIL` vale para o `RESTAURANTE_PADRAO` e, para os outros, use `LOJISTA_EMAIL_<SLUG>` (o nome da pasta em maiúsculas, com `_` no lugar do hífen), mais `LOJISTA_NOME_<SLUG>` e `LOJISTA_SENHA_<SLUG>`. Exemplo para a Maison Aurea: `LOJISTA_EMAIL_MAISON_AUREA`. Sem essas variáveis, o restaurante novo fica só com os acessos de demonstração (`dono@…demo`), que o `SEM_ACESSOS_DEMO=1` desliga. O link de cada um é `https://SEU-ENDERECO/?r=<pasta>`.
+
 O Railway já informa a porta sozinho (`PORT`); o servidor lê isso. Não coloque senhas no GitHub: elas ficam só aqui, nas variáveis.
 
 **5. Endereço.** Na aba Networking do serviço, "Generate Domain". Sai um endereço `https://...up.railway.app`, **fixo**. Teste `https://SEU-ENDERECO/api/saude` (deve responder `{"ok":true,...}`), depois `/` (cardápio) e `/lojista` (painel).

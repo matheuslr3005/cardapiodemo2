@@ -48,7 +48,7 @@ const buildTable = (color, grain) => {
 
   const table = new THREE.Mesh(
     new THREE.CylinderGeometry(7, 7, 0.4, 96),
-    new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 })
+    new THREE.MeshStandardMaterial({ map: texture, roughness: Number(themeValue('--table-rough', '0.6')) })
   );
   table.position.y = TABLE_TOP_Y - 0.2;
   table.receiveShadow = true;

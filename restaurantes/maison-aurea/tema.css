@@ -1,0 +1,90 @@
+/* Maison Aurea: tema escuro e dourado. Preto quente, marfim e ouro velho; letras com serifa de alto contraste.
+   Tudo é variável: as peças compartilhadas (folha do prato, sacola) herdam daqui. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  --cream: #0e0c0a;          /* fundo da carta */
+  --paper: #161310;          /* folha do prato, painéis */
+  --sand: #211c16;
+  --line: rgba(200, 164, 92, 0.22);
+  --primary: #c8a45c;        /* ouro velho */
+  --primary-deep: #e2c581;   /* ouro claro (texto sobre fundo escuro) */
+  --secondary: #e2c581;
+  --accent: #e2c581;
+  --ink: #f3ead8;            /* marfim */
+  --muted: #a89c88;
+  --on-primary: #1b1409;     /* texto sobre ouro */
+
+  --primary-rgb: 200, 164, 92;
+  --shadow-rgb: 0, 0, 0;
+  --shadow-deep-rgb: 0, 0, 0;
+  --stage-1: #2c2419;
+  --stage-2: #15110c;
+  --stage-3: #090705;
+
+  /* cenário 3D (lido pelo viewer.js) */
+  --fog-color: #0b0907;
+  --table-color: #060504;
+  --table-grain: 0;
+  --table-rough: 1;
+
+  --font-display: "Cormorant Garamond", "Cormorant", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Jost", "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+body { background: #050403; }
+.screen { background: var(--cream); color: var(--ink); }
+
+/* ---------- folha do prato ---------- */
+.sheet { background: var(--cream); }
+.sheet-close { background: rgba(14, 12, 10, 0.72); color: var(--primary-deep); border: 1px solid var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: none; }
+.sheet-hint { background: rgba(14, 12, 10, 0.7); color: var(--muted); border: 1px solid var(--line); letter-spacing: 0.04em; }
+.sheet-loading { color: var(--muted); letter-spacing: 0.06em; }
+.sheet-info { background: var(--paper); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; box-shadow: 0 -22px 40px -24px #000; }
+.grabber { background: var(--line); }
+.sheet-badge { background: transparent; border: 1px solid var(--line); color: var(--primary-deep); font-weight: 500; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 12px; }
+.sheet-row h2 { font-weight: 500; font-size: 1.95rem; line-height: 1.05; letter-spacing: 0; color: var(--ink); }
+.sheet-row .price, .price { background: none; border: 0; padding: 0; color: var(--primary-deep); font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; letter-spacing: 0.01em; }
+.sheet-info p { color: var(--muted); font-weight: 300; font-size: 0.95rem; line-height: 1.6; }
+.ar-btn { background: transparent; color: var(--primary-deep); border: 1px solid var(--primary); box-shadow: none; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.78rem; }
+.ar-btn:disabled { background: transparent; border-color: var(--line); color: var(--muted); }
+.ar-btn.pulse:not(:disabled) { animation: none; }
+.ar-note { color: var(--muted); font-weight: 300; }
+
+/* ---------- sacola ---------- */
+.cart-fab { background: rgba(14, 12, 10, 0.7); border-color: var(--line); color: var(--primary-deep); }
+.cart-fab.has-items { border-color: var(--primary); }
+.cart-fab .badge { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.voa { background: var(--primary); }
+.qty-btn { background: var(--primary); color: var(--on-primary); }
+.qty-btn.minus { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+.cart { background: rgba(5, 4, 3, 0.72); }
+.cart-panel { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-bottom: 0; }
+.cart-head h2 { font-weight: 500; font-size: 1.7rem; }
+.cart-head .icon-btn { border-color: var(--line); color: var(--primary-deep); background: transparent; }
+.cart-empty { color: var(--muted); }
+.cart-line { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); border-radius: 14px; }
+.cart-line img { border-radius: 26px 26px 8px 8px; width: 46px; height: 58px; }
+.cart-line-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.cart-line-price { color: var(--primary-deep); }
+.cart-mode { border-color: var(--line); border-radius: 999px; color: var(--muted); font-weight: 500; letter-spacing: 0.06em; }
+.cart-mode[aria-checked="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.field { color: var(--muted); font-weight: 500; letter-spacing: 0.04em; }
+.field input, .field textarea, .field select { border-color: var(--line); background: rgba(255, 255, 255, 0.035); color: var(--ink); border-radius: 12px; }
+.field-hint { color: var(--muted); font-weight: 300; }
+.pay-option { border-color: var(--line); border-radius: 12px; }
+.pay-option strong { color: var(--ink); font-weight: 500; }
+.cart-foot { border-top-color: var(--line); }
+.cart-totals { color: var(--muted); }
+.cart-totals .grand { color: var(--primary-deep); font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+.cart-send, .cart-link { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.82rem; box-shadow: none; }
+.cart-send:disabled { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+.cart-link.ghost { background: transparent; color: var(--primary-deep); border-color: var(--line); }
+.cart-done { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+
+/* ---------- câmera da realidade aumentada ---------- */
+.ar-overlay { background: rgba(8, 6, 4, 0.92); color: var(--ink); }

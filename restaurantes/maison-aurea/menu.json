@@ -1,0 +1,221 @@
+{
+  "restaurant": {
+    "name": "Maison Aurea",
+    "brandName": "Maison Aurea",
+    "sub": "Cozinha de autor · Porto Alegre",
+    "layout": "carta",
+    "logo": "marca/logo.svg",
+    "favicon": "marca/logo.svg",
+    "themeColor": "#0E0C0A",
+    "eyebrow": "Carta de outono",
+    "heroTitle": "Cozinha de *autor*, vista de perto.",
+    "tagline": "Toque em um prato para girá-lo em 3D ou colocá-lo, em tamanho real, sobre a sua mesa.",
+    "rodape": "Valores em reais. Serviço não incluso. Informe à equipe qualquer restrição alimentar.",
+    "assinatura": "primavista"
+  },
+  "categories": [
+    {
+      "id": "entradas",
+      "name": "Entradas",
+      "nota": "Para abrir a mesa"
+    },
+    {
+      "id": "principais",
+      "name": "Pratos Principais",
+      "nota": "Da brasa e da panela"
+    },
+    {
+      "id": "sobremesas",
+      "name": "Sobremesas",
+      "nota": "Para fechar com doçura"
+    },
+    {
+      "id": "bebidas",
+      "name": "Taças & Coquetéis",
+      "nota": "Seleção da casa"
+    }
+  ],
+  "items": [
+    {
+      "id": "carpaccio-wagyu",
+      "category": "entradas",
+      "name": "Carpaccio de Wagyu",
+      "description": "Lâminas finas de wagyu, flores comestíveis, lascas de parmesão envelhecido e azeite de limão siciliano.",
+      "price": 78,
+      "photo": "fotos/carpaccio-wagyu.jpg",
+      "photoPosition": "50% 52%",
+      "video": "videos/carpaccio-wagyu.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/carpaccio-wagyu.glb",
+        "scale": 1.4
+      },
+      "ar": {
+        "larguraCm": 24,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Champagne Brut, taça"
+    },
+    {
+      "id": "vieiras-couve-flor",
+      "category": "entradas",
+      "name": "Vieiras Douradas",
+      "description": "Três vieiras seladas na manteiga noisette sobre purê de couve-flor, brotos e crocante de pancetta.",
+      "price": 92,
+      "photo": "fotos/vieiras-couve-flor.jpg",
+      "photoPosition": "50% 52%",
+      "video": "videos/vieiras-couve-flor.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/vieiras-couve-flor.glb",
+        "scale": 1.4
+      },
+      "ar": {
+        "larguraCm": 22,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Chardonnay da Borgonha"
+    },
+    {
+      "id": "file-mignon-trufado",
+      "category": "principais",
+      "name": "Filé Mignon ao Vinho Tinto",
+      "description": "Medalhão de filé grelhado, redução de vinho tinto, purê trufado, aspargos frescos e batatas noisette.",
+      "price": 148,
+      "photo": "fotos/file-mignon-trufado.jpg",
+      "photoPosition": "50% 52%",
+      "video": "videos/file-mignon-trufado.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/file-mignon-trufado.glb",
+        "scale": 1.4
+      },
+      "ar": {
+        "larguraCm": 28,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Cabernet Sauvignon reserva",
+      "destaque": true
+    },
+    {
+      "id": "risoto-cogumelos-trufa",
+      "category": "principais",
+      "name": "Risoto de Cogumelos e Trufa Negra",
+      "description": "Arroz carnaroli mantecado com cogumelos silvestres, finalizado com lascas de trufa negra.",
+      "price": 116,
+      "photo": "fotos/risoto-cogumelos-trufa.jpg",
+      "photoPosition": "50% 52%",
+      "video": "videos/risoto-cogumelos-trufa.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/risoto-cogumelos-trufa.glb",
+        "scale": 1.4
+      },
+      "ar": {
+        "larguraCm": 28,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Pinot Noir"
+    },
+    {
+      "id": "ravioli-ricota-brown-butter",
+      "category": "principais",
+      "name": "Ravióli de Ricota ao Brown Butter",
+      "description": "Massa fresca recheada com ricota e limão, manteiga queimada, sálvia crocante e avelãs tostadas.",
+      "price": 98,
+      "photo": "fotos/ravioli-ricota-brown-butter.jpg",
+      "photoPosition": "50% 52%",
+      "video": "videos/ravioli-ricota-brown-butter.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/ravioli-ricota-brown-butter.glb",
+        "scale": 1.4
+      },
+      "ar": {
+        "larguraCm": 26,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Vermentino"
+    },
+    {
+      "id": "petit-gateau-baunilha",
+      "category": "sobremesas",
+      "name": "Petit Gâteau",
+      "description": "Bolo quente de chocolate belga com coração derretido, sorvete de baunilha de Madagascar e framboesa.",
+      "price": 46,
+      "photo": "fotos/petit-gateau-baunilha.jpg",
+      "photoPosition": "50% 52%",
+      "video": "videos/petit-gateau-baunilha.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/petit-gateau-baunilha.glb",
+        "scale": 1.4
+      },
+      "ar": {
+        "larguraCm": 25,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Vinho do Porto Tawny"
+    },
+    {
+      "id": "tarte-chocolate-flor-de-sal",
+      "category": "sobremesas",
+      "name": "Tarte de Chocolate 70%",
+      "description": "Massa sablée, ganache de chocolate 70% com flor de sal, coulis de frutas vermelhas e quenelle de chantilly.",
+      "price": 44,
+      "photo": "fotos/tarte-chocolate-flor-de-sal.jpg",
+      "photoPosition": "50% 52%",
+      "video": "videos/tarte-chocolate-flor-de-sal.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/tarte-chocolate-flor-de-sal.glb",
+        "scale": 1.4
+      },
+      "ar": {
+        "larguraCm": 24,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Café espresso duplo"
+    },
+    {
+      "id": "champagne-brut-taca",
+      "category": "bebidas",
+      "name": "Taça de Champagne Brut",
+      "description": "Blanc de blancs, bolhas finas e acidez viva. Servida gelada, na taça flûte.",
+      "price": 72,
+      "photo": "fotos/champagne-brut-taca.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/champagne-brut-taca.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/champagne-brut-taca.glb",
+        "scale": 1.15
+      },
+      "ar": {
+        "larguraCm": 7,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Entradas e frutos do mar"
+    },
+    {
+      "id": "negroni-da-casa",
+      "category": "bebidas",
+      "name": "Negroni da Casa",
+      "description": "Gin, vermute rosso e bitter, gelo cristalino e twist de laranja. Um clássico no ponto certo.",
+      "price": 54,
+      "photo": "fotos/negroni-da-casa.jpg",
+      "photoPosition": "50% 55%",
+      "video": "videos/negroni-da-casa.mp4",
+      "view": {
+        "type": "glb",
+        "src": "models/negroni-da-casa.glb",
+        "scale": 1.15
+      },
+      "ar": {
+        "larguraCm": 9,
+        "nota": "Modelo 3D de demonstração, em tamanho real."
+      },
+      "harmonizacao": "Carpaccio de Wagyu"
+    }
+  ]
+}

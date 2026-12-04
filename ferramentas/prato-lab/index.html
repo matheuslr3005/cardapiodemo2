@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prato Lab · Primavista</title>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <style>
+    body { margin: 0; background: #0b0907; color: #f3ece0; font-family: system-ui, sans-serif; display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 16px; }
+    #stage canvas { display: block; max-width: 100%; height: auto !important; }
+    button { margin: 0 6px 6px 0; padding: 8px 12px; border: 0; background: #c8a45c; color: #0b0907; font-weight: 700; cursor: pointer; }
+    pre { margin: 0; height: 60vh; overflow: auto; font-size: 12px; color: #a79b88; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div>
+    <div id="botoes"></div>
+    <button id="girar">Girar</button><button id="gerar">Gerar tudo (GLB, capa, quadros)</button>
+    <pre id="status"></pre>
+  </div>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>
