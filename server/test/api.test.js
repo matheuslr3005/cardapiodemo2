@@ -323,10 +323,76 @@ test('cardápio novo no menu.json chega ao banco já existente sem mexer em pre�
   db.prepare("DELETE FROM categorias WHERE id = 'bebidas'").run();
   db.prepare("DELETE FROM itens WHERE categoria = 'bebidas'").run();
   semear(db, RAIZ, pasta); // reinício do servidor
-  const cats = db.prepare('SELECT id FROM categorias ORDER BY posicao').all().map((c) => c.id);
+  const cats = db.prepare("SELECT c.id FROM categorias c JOIN restaurantes r ON r.id = c.restaurante_id WHERE r.slug = 'lax-burguer' ORDER BY c.posicao").all().map((c) => c.id);
   assert.deepEqual(cats, ['hamburgueres', 'porcoes', 'bebidas']);
   assert.ok(db.prepare("SELECT 1 FROM itens WHERE id = 'milkshake-chocolate'").get());
   assert.equal(db.prepare("SELECT preco_centavos AS p FROM itens WHERE id = 'x-bacon'").get().p, 4200);
+});
+
+// ---------- vários restaurantes ----------
+const criarRaizFalsa = (slugs) => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'pv-raiz-'));
+  for (const slug of slugs) {
+    const pasta = path.join(raiz, 'restaurantes', slug);
+    fs.mkdirSync(pasta, { recursive: true });
+    fs.writeFileSync(path.join(pasta, 'menu.json'), JSON.stringify({
+      restaurant: { name: `Casa ${slug}`, layout: 'carta' },
+      categories: [{ id: 'pratos', name: 'Pratos' }],
+      items: [{ id: `prato-${slug}`, category: 'pratos', name: 'Prato', description: 'Bom', price: 50 }]
+    }));
+    fs.writeFileSync(path.join(pasta, 'loja.json'), JSON.stringify({ aberta: true, modos: ['mesa'], mesas: 5, pagamentos: { balcao: true }, tempoPreparoMin: 20 }));
+  }
+  // exemplo estático, sem loja.json: não entra no banco
+  fs.mkdirSync(path.join(raiz, 'restaurantes', 'so-vitrine'), { recursive: true });
+  fs.writeFileSync(path.join(raiz, 'restaurantes', 'so-vitrine', 'menu.json'), JSON.stringify({ restaurant: { name: 'Vitrine' }, categories: [], items: [] }));
+  return raiz;
+};
+
+test('semear cria todo restaurante que tem menu.json e loja.json, com acessos próprios, e ignora vitrines estáticas', () => {
+  const raiz = criarRaizFalsa(['casa-a', 'casa-b']);
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'pv-'));
+  const db = abrirBanco(':memory:');
+  assert.equal(semear(db, raiz, pasta), true);
+  assert.deepEqual(db.prepare('SELECT slug FROM restaurantes ORDER BY slug').all().map((r) => r.slug), ['casa-a', 'casa-b']);
+  const emails = db.prepare('SELECT email FROM usuarios ORDER BY email').all().map((u) => u.email);
+  assert.deepEqual(emails, ['cozinha@casaa.demo', 'cozinha@casab.demo', 'dono@casaa.demo', 'dono@casab.demo']);
+  const arquivo = fs.readFileSync(path.join(pasta, 'credenciais-demo.txt'), 'utf8');
+  assert.match(arquivo, /Casa casa-a[\s\S]*dono@casaa\.demo/);
+  assert.match(arquivo, /Casa casa-b[\s\S]*dono@casab\.demo/);
+  // reiniciar não duplica nem cria de novo
+  assert.equal(semear(db, raiz, pasta), false);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM restaurantes').get().n, 2);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM itens').get().n, 2);
+});
+
+test('restaurante novo entra em banco já existente sem mexer no que já estava lá', () => {
+  const raiz = criarRaizFalsa(['casa-a']);
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'pv-'));
+  const db = abrirBanco(':memory:');
+  semear(db, raiz, pasta);
+  db.prepare("UPDATE itens SET preco_centavos = 7700 WHERE id = 'prato-casa-a'").run();
+  const pastaNova = path.join(raiz, 'restaurantes', 'casa-c');
+  fs.cpSync(path.join(raiz, 'restaurantes', 'casa-a'), pastaNova, { recursive: true });
+  assert.equal(semear(db, raiz, pasta), true, 'a nova foi criada');
+  assert.deepEqual(db.prepare('SELECT slug FROM restaurantes ORDER BY slug').all().map((r) => r.slug), ['casa-a', 'casa-c']);
+  assert.equal(db.prepare("SELECT preco_centavos AS p FROM itens WHERE id = 'prato-casa-a'").get().p, 7700, 'preço do lojista preservado');
+});
+
+test('lojista por variável de ambiente: LOJISTA_EMAIL vai para o padrão e LOJISTA_EMAIL_<SLUG> para os outros', () => {
+  const raiz = criarRaizFalsa(['lax-burguer', 'maison-aurea']);
+  const db = abrirBanco(':memory:');
+  semear(db, raiz, fs.mkdtempSync(path.join(os.tmpdir(), 'pv-')));
+  Object.assign(process.env, { LOJISTA_EMAIL: 'lax@exemplo.com', LOJISTA_EMAIL_MAISON_AUREA: 'maison@exemplo.com', LOJISTA_NOME_MAISON_AUREA: 'Chef Aurea', SEM_ACESSOS_DEMO: '1' });
+  try {
+    garantirLojistas(db);
+    garantirLojistas(db); // reiniciar não duplica
+    const dono = (email) => db.prepare('SELECT r.slug, u.papel, u.nome FROM usuarios u JOIN restaurantes r ON r.id = u.restaurante_id WHERE u.email = ?').all(email).map((l) => ({ ...l }));
+    assert.deepEqual(dono('lax@exemplo.com'), [{ slug: 'lax-burguer', papel: 'dono', nome: 'lax' }]);
+    assert.deepEqual(dono('maison@exemplo.com'), [{ slug: 'maison-aurea', papel: 'dono', nome: 'Chef Aurea' }]);
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM usuarios WHERE email LIKE '%.demo' AND ativo = 1").get().n, 0, 'demo desativado em todos');
+  } finally {
+    for (const k of ['LOJISTA_EMAIL', 'LOJISTA_EMAIL_MAISON_AUREA', 'LOJISTA_NOME_MAISON_AUREA', 'SEM_ACESSOS_DEMO']) delete process.env[k];
+  }
 });
 
 // ---------- login com Google ----------

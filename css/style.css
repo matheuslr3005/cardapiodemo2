@@ -984,3 +984,8 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .rail-btn.pronto .rail-ic { animation: ar-pulse 0.9s ease-in-out 3; }
 @keyframes ar-gira { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ar-radar i, .rail-btn.preparando .rail-ic::after, .rail-btn.pronto .rail-ic { animation: none !important; } .ar-radar i { opacity: 0.5; transform: scale(0.8); } }
+
+/* enquanto o cardápio carrega, nada aparece pela metade (a casca ainda não foi escolhida) */
+body.carregando .screen, body.carregando .splash { visibility: hidden; }
+/* espaço da folha do prato que cada casca pode preencher (ex.: controle de pedido); vazio não ocupa lugar */
+.sheet-extra:empty { display: none; }

@@ -17,7 +17,7 @@
     }
   </script>
 </head>
-<body>
+<body class="carregando">
   <!-- Abertura animada com a marca (só nos restaurantes que abrem direto no feed) -->
   <div class="splash" id="splash" hidden aria-hidden="true">
     <div class="splash-in">
@@ -105,6 +105,7 @@
         <span class="price" id="sheet-price"></span>
       </div>
       <p id="sheet-desc"></p>
+      <div class="sheet-extra" id="sheet-extra"></div>
       <div class="ar-box" id="ar-box" hidden>
         <button class="ar-btn" id="ar-btn" type="button" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5ZM4 7l8 4.5L20 7M12 11.5v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
