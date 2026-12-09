@@ -66,7 +66,7 @@ npm test       # 25 testes, devem passar
 ## 4. Como funcionam as coisas que mais se mexe
 
 - **Qual layout um restaurante usa:** campo `restaurant.layout` no `menu.json` (`"carta"`); sem ele vale o Reels.
-- **Cores e fontes:** `restaurantes/<slug>/tema.css` (variáveis `--cream`, `--ink`, `--primary`, `--secondary`, `--stage-*`, `--table-color`…). Maison: marfim, azul-petróleo, coral e água-marinha, fontes Cormorant Garamond + Jost.
+- **Cores e fontes:** `restaurantes/<slug>/tema.css` (variáveis `--cream`, `--ink`, `--primary`, `--secondary`, `--stage-*`, `--table-color`…). Maison: marfim, azul-petróleo, coral e água-marinha, fontes Gloock (títulos, só peso normal, sem itálico) + Karla (texto). O `css/carta.css` aceita `--peso-forte`, `--peso-titulo`, `--peso-leve` e `--estilo-enfase` para fontes de peso único.
 - **Tela de acompanhamento do pedido:** `restaurantes/<slug>/pedido.css` (visual) e `restaurant.acompanhamento` no `menu.json` (palavras de cada etapa).
 - **Pratos:** lista `items` no `menu.json` (nome, descrição, preço, `photo`, `video`, `view` com o `.glb`, `ar`, `harmonizacao`).
 - **Dado importante (pegadinha):** o servidor serve o cardápio **a partir do banco**, não do arquivo. Depois de editar `menu.json`:

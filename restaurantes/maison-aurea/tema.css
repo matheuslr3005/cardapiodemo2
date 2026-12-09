@@ -1,6 +1,6 @@
 /* Maison Aurea: tema claro de verão. Marfim quente, azul-petróleo no texto, coral nos botões e água-marinha nas fotos.
    Tudo é variável: as peças compartilhadas (folha do prato, sacola) herdam daqui. */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;600&display=swap");
 
 :root {
   color-scheme: light;
@@ -30,8 +30,10 @@
   --table-grain: 0;
   --table-rough: 1;
 
-  --font-display: "Cormorant Garamond", "Cormorant", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: "Jost", "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gloock", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  /* Gloock só tem peso normal e não tem itálico: sem isso o navegador "engrossa" e "inclina" por conta própria */
+  --peso-forte: 400; --peso-titulo: 400; --peso-leve: 400; --estilo-enfase: normal;
+  --font-body: "Karla", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
   --radius-lg: 26px;
   --radius-md: 18px;
 }
@@ -46,8 +48,8 @@ body { background: #efe4cf; }
 .sheet-info { background: var(--paper); border-radius: 30px 30px 0 0; box-shadow: 0 -18px 40px -22px rgba(20, 51, 58, 0.4); }
 .grabber { background: var(--line); }
 .sheet-badge { background: color-mix(in srgb, var(--secondary) 12%, #fff); color: var(--secondary); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 12px; }
-.sheet-row h2 { font-weight: 600; font-size: 2rem; line-height: 1.02; letter-spacing: 0; }
-.price, .sheet-row .price { background: none; padding: 0; color: var(--primary-deep); font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; }
+.sheet-row h2 { font-weight: 400; font-size: 2rem; line-height: 1.02; letter-spacing: 0; }
+.price, .sheet-row .price { background: none; padding: 0; color: var(--primary-deep); font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
 .sheet-info p { color: var(--muted); font-weight: 400; font-size: 0.95rem; line-height: 1.6; }
 .ar-btn { background: var(--ink); color: #fff; box-shadow: none; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.76rem; }
 .ar-btn:disabled { background: var(--sand); color: var(--muted); }
@@ -62,12 +64,12 @@ body { background: #efe4cf; }
 .qty-btn.minus { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(20, 51, 58, 0.2); }
 .cart { background: rgba(20, 51, 58, 0.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .cart-panel { background: var(--paper); color: var(--ink); border-radius: 30px 30px 0 0; box-shadow: 0 -20px 60px -20px rgba(20, 51, 58, 0.4); }
-.cart-head h2 { font-weight: 600; font-size: 1.8rem; }
+.cart-head h2 { font-weight: 400; font-size: 1.8rem; }
 .cart-head .icon-btn { background: var(--sand); box-shadow: none; }
 .cart-empty { color: var(--muted); }
 .cart-line { background: var(--cream); border-radius: 18px; }
 .cart-line img { background: var(--stage-2); border-radius: 14px; }
-.cart-line-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; }
+.cart-line-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 400; }
 .cart-line-price { color: var(--primary-deep); }
 .cart-mode { border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 500; }
 .cart-mode[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -82,7 +84,7 @@ body { background: #efe4cf; }
 .cart-closed { border: 0; border-radius: 14px; background: #fff0cc; color: #8a5a00; }
 .cart-foot { border-top: 1px solid var(--line); }
 .cart-totals { color: var(--muted); }
-.cart-totals .grand { color: var(--ink); font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.cart-totals .grand { color: var(--ink); font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; }
 .cart-send, .cart-link { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; box-shadow: none; border-radius: 999px; }
 .cart-send:disabled { background: var(--sand); color: var(--muted); }
 .cart-link.ghost { background: transparent; color: var(--ink); border-color: var(--line); }

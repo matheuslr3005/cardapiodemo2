@@ -1,6 +1,6 @@
 /* Acompanhamento do pedido da Maison Aurea: mesma paleta de verão do cardápio (marfim, azul-petróleo, coral).
    Carregado por pedido/pedido.js depois do estilo padrão da Primavista, então só precisa trocar as variáveis e os detalhes. */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;600&display=swap");
 
 html.claro {
   --pv-black: #fffaf1;       /* fundo */
@@ -11,18 +11,18 @@ html.claro {
   --pv-smoke: #5b7176;
   --pv-orange: #d94a24;      /* coral */
   --pv-orange-deep: #b93a17;
-  --pv-font: "Jost", "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
-  --serifa: "Cormorant Garamond", "Cormorant", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --pv-font: "Karla", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --serifa: "Gloock", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 html.claro body { font-weight: 400; }
 
 /* títulos em serifa */
-html.claro .pv-title, html.claro .situacao { font-family: var(--serifa); font-weight: 600; letter-spacing: -0.005em; line-height: 1.02; }
+html.claro .pv-title, html.claro .situacao { font-family: var(--serifa); font-weight: 400; letter-spacing: 0; line-height: 1.02; }
 html.claro .situacao { font-size: clamp(2.4rem, 11vw, 3rem); }
-html.claro .pv-title em { font-style: italic; font-weight: 500; color: var(--pv-orange); }
-html.claro .codigo b { font-family: var(--serifa); font-weight: 700; font-stretch: 100%; letter-spacing: 0.02em; }
+html.claro .pv-title em { font-style: normal; font-weight: 400; color: var(--pv-orange); }
+html.claro .codigo b { font-family: var(--serifa); font-weight: 400; font-stretch: 100%; letter-spacing: 0.02em; }
 html.claro .codigo span { font-weight: 500; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; }
-html.claro .pix-valor { font-family: var(--serifa); font-weight: 700; font-stretch: 100%; font-size: 1.8rem; color: var(--pv-orange-deep); }
+html.claro .pix-valor { font-family: var(--serifa); font-weight: 400; font-stretch: 100%; font-size: 1.8rem; color: var(--pv-orange-deep); }
 
 /* nome do restaurante no topo */
 html.claro .topo .pv-kicker { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pv-orange-deep); }
@@ -43,15 +43,15 @@ html.claro .demo { background: var(--pv-black); border-color: var(--pv-line); }
 html.claro .demo p { color: var(--pv-smoke); }
 
 /* etapas */
-html.claro .etapas .nome { font-family: var(--serifa); font-weight: 700; font-size: 1.15rem; }
+html.claro .etapas .nome { font-family: var(--serifa); font-weight: 400; font-size: 1.15rem; }
 html.claro .etapas li.agora .ponto { background: var(--pv-orange); border-color: var(--pv-orange); }
 html.claro .etapas li.feito .ponto { background: var(--pv-paper); border-color: var(--pv-paper); }
 html.claro .etapas li.feito::before { background: var(--pv-paper); }
 
 /* resumo */
-html.claro .resumo h2 { font-family: var(--serifa); font-size: 1.4rem; font-weight: 700; letter-spacing: 0; }
+html.claro .resumo h2 { font-family: var(--serifa); font-size: 1.4rem; font-weight: 400; letter-spacing: 0; }
 html.claro .itens .qtd { color: var(--pv-orange-deep); }
-html.claro .totais .total { font-family: var(--serifa); font-size: 1.5rem; font-weight: 700; }
+html.claro .totais .total { font-family: var(--serifa); font-size: 1.5rem; font-weight: 400; }
 
 /* assinatura Primavista, discreta */
 html.claro .pv-signature { opacity: 0.8; }

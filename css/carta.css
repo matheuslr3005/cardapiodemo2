@@ -1,7 +1,7 @@
 /* Casca "Carta": cardápio editorial para restaurantes de ticket alto.
    Só usa variáveis do tema (cores, fontes), então cada restaurante pode trocar a aparência no seu tema.css.
    Variáveis lidas: --cream --paper --sand --line --primary --primary-deep --secondary --ink --muted --on-primary
-   --font-display --font-body */
+   --font-display --font-body e, se a fonte de títulos tiver um peso só: --peso-forte --peso-titulo --peso-leve --estilo-enfase */
 
 /* as variáveis ficam na raiz porque a folha do prato e a sacola ficam fora da página da carta */
 html[data-layout="carta"] {
@@ -36,7 +36,7 @@ html[data-layout="carta"] {
 }
 .carta-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .carta-logo { width: 34px; height: 34px; flex: none; object-fit: contain; }
-.carta-marca-nome { font-family: var(--serifa); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carta-marca-nome { font-family: var(--serifa); font-weight: var(--peso-forte, 700); font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .carta .carta-fab { position: absolute; right: 14px; top: calc(8px + env(safe-area-inset-top)); width: 42px; height: 42px; }
 
 /* ---------- a página que rola ---------- */
@@ -53,8 +53,8 @@ html[data-layout="carta"] {
 .carta-hero { padding: 34px 28px 26px; text-align: center; }
 .carta-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--apoio); }
 .carta-eyebrow::before, .carta-eyebrow::after { content: ""; width: 24px; height: 1px; background: currentColor; opacity: 0.55; }
-.carta-title { margin-top: 16px; font-family: var(--serifa); font-weight: 600; font-size: clamp(2.5rem, 11.5vw, 3.2rem); line-height: 1; letter-spacing: -0.005em; }
-.carta-title em { font-style: italic; font-weight: 500; color: var(--acento); }
+.carta-title { margin-top: 16px; font-family: var(--serifa); font-weight: var(--peso-titulo, 600); font-size: clamp(2.5rem, 11.5vw, 3.2rem); line-height: 1; letter-spacing: -0.005em; }
+.carta-title em { font-style: var(--estilo-enfase, italic); font-weight: var(--peso-leve, 500); color: var(--acento); }
 .carta-tagline { max-width: 31ch; margin: 16px auto 0; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
 
 /* ---------- assinatura da casa ----------
@@ -90,7 +90,7 @@ html[data-layout="carta"] {
   background: var(--cream);
 }
 .carta-feat-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.carta-feat-nome { font-family: var(--serifa); font-weight: 600; font-size: 2rem; line-height: 1.02; }
+.carta-feat-nome { font-family: var(--serifa); font-weight: var(--peso-titulo, 600); font-size: 2rem; line-height: 1.02; }
 .carta-feat .carta-preco { flex: none; padding-top: 4px; font-size: 1.55rem; }
 .carta-feat-desc { margin-top: 12px; font-size: 0.93rem; line-height: 1.6; color: var(--muted); }
 .carta-feat-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -152,7 +152,7 @@ html[data-layout="carta"] {
 /* ---------- seções e pratos ---------- */
 .carta-sec { padding-bottom: 6px; }
 .carta-sec-cab { padding: 38px 28px 8px; text-align: center; }
-.carta-sec-nome { font-family: var(--serifa); font-weight: 600; font-style: italic; font-size: 2.1rem; line-height: 1.1; }
+.carta-sec-nome { font-family: var(--serifa); font-weight: var(--peso-titulo, 600); font-style: var(--estilo-enfase, italic); font-size: 2.1rem; line-height: 1.1; }
 .carta-sec-nota { margin-top: 6px; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--apoio); }
 
 .carta-item {
@@ -169,10 +169,10 @@ html[data-layout="carta"] {
 }
 .carta-sec .carta-item:last-child { border-bottom: 0; }
 .carta-item:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
-.carta-item-nome { font-family: var(--serifa); font-weight: 700; font-size: 1.32rem; line-height: 1.1; }
+.carta-item-nome { font-family: var(--serifa); font-weight: var(--peso-forte, 700); font-size: 1.32rem; line-height: 1.1; }
 .carta-item-desc { margin-top: 8px; font-size: 0.85rem; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .carta-item-rodape { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; }
-.carta-preco { font-family: var(--serifa); font-weight: 700; font-size: 1.22rem; letter-spacing: 0.01em; color: var(--acento-forte); font-variant-numeric: lining-nums; white-space: nowrap; }
+.carta-preco { font-family: var(--serifa); font-weight: var(--peso-forte, 700); font-size: 1.22rem; letter-spacing: 0.01em; color: var(--acento-forte); font-variant-numeric: lining-nums; white-space: nowrap; }
 .carta-pills { display: flex; gap: 6px; }
 .carta-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--apoio) 11%, #fff); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--apoio); white-space: nowrap; }
 .carta-pill svg { width: 11px; height: 11px; }
@@ -211,7 +211,7 @@ html[data-layout="carta"] {
 /* ---------- rodapé ---------- */
 .carta-rodape { display: grid; justify-items: center; gap: 12px; padding: 44px 28px calc(48px + env(safe-area-inset-bottom)); text-align: center; }
 .carta-rodape::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, var(--acento)); }
-.carta-rodape-sub { font-family: var(--serifa); font-style: italic; font-weight: 500; font-size: 1.1rem; color: var(--muted); }
+.carta-rodape-sub { font-family: var(--serifa); font-style: var(--estilo-enfase, italic); font-weight: var(--peso-leve, 500); font-size: 1.1rem; color: var(--muted); }
 .carta-rodape-nota { max-width: 34ch; font-size: 0.74rem; line-height: 1.6; color: var(--muted); opacity: 0.9; }
 .carta-assinatura { display: inline-flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--muted); text-decoration: none; font-size: 0.58rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.8; }
 .carta-assinatura img { display: block; height: 16px; width: auto; filter: brightness(0.35); }
@@ -219,7 +219,7 @@ html[data-layout="carta"] {
 /* ---------- folha do prato: harmonização e pedido ---------- */
 .carta-harmo { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .carta-harmo-rot { flex: none; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--apoio); }
-.carta-harmo-txt { font-family: var(--serifa); font-style: italic; font-weight: 600; font-size: 1.1rem; color: var(--ink); }
+.carta-harmo-txt { font-family: var(--serifa); font-style: var(--estilo-enfase, italic); font-weight: var(--peso-titulo, 600); font-size: 1.1rem; color: var(--ink); }
 .carta-sheet-order { margin-top: 16px; }
 .carta-sheet-add, .carta-sheet-qty { display: flex; align-items: center; width: 100%; min-height: 54px; border-radius: 999px; }
 .carta-sheet-add { justify-content: center; gap: 10px; border: 0; background: var(--acento); color: var(--sobre); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
